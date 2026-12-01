@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Chamados — app de exemplo</title>
+<!-- Sistema fictício, só para testar a captura e o vídeo de exemplo. Os estados são classes do body:
+     lista, form, form-preenchido e lista-nova (ver capturas-exemplo.json). -->
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#f3f5f8;color:#1f2a37;width:1440px;min-height:900px}
+  header{height:64px;background:#fff;border-bottom:1px solid #e2e7ee;display:flex;align-items:center;padding:0 28px;gap:14px}
+  header .marca{width:34px;height:34px;border-radius:9px;background:#2563eb;color:#fff;display:grid;place-items:center;font-weight:800}
+  header b{font-size:19px}
+  header .user{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:15px;color:#4b5563}
+  header .user i{width:34px;height:34px;border-radius:50%;background:#dbe4f3;display:grid;place-items:center;font-style:normal;font-weight:700;color:#2563eb}
+  aside{position:absolute;left:0;top:64px;bottom:0;width:230px;background:#fff;border-right:1px solid #e2e7ee;padding:22px 14px;min-height:836px}
+  aside a{display:block;padding:11px 14px;border-radius:8px;color:#374151;text-decoration:none;font-size:16px;margin-bottom:4px}
+  aside a.on{background:#eaf1fe;color:#1d4ed8;font-weight:700}
+  main{margin-left:230px;padding:34px 44px}
+  .topo{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+  h1{font-size:30px;font-weight:800}
+  .sub{color:#6b7280;margin-top:6px;font-size:16px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:9px;border:0;background:#2563eb;color:#fff;font-size:16px;font-weight:700;font-family:inherit}
+  .btn.sec{background:#fff;color:#374151;border:1px solid #d1d5db}
+  .painel{background:#fff;border:1px solid #e2e7ee;border-radius:12px;overflow:hidden}
+  table{width:100%;border-collapse:collapse;font-size:16px}
+  th{text-align:left;background:#f8fafc;color:#6b7280;font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding:14px 20px;border-bottom:1px solid #e2e7ee}
+  td{padding:17px 20px;border-bottom:1px solid #eef1f5}
+  tr.nova td{background:#f0fdf4}
+  .badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700}
+  .aberto{background:#dbeafe;color:#1d4ed8}.andamento{background:#fef3c7;color:#92400e}.fechado{background:#e5e7eb;color:#374151}
+  .alerta{display:none;margin-bottom:22px;padding:16px 20px;border-radius:10px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:16px;font-weight:600}
+  form{padding:30px 34px;display:grid;gap:22px;max-width:860px}
+  label{display:block;font-size:14px;font-weight:700;color:#374151;margin-bottom:8px}
+  input,select,textarea{width:100%;padding:12px 14px;border:1px solid #d1d5db;border-radius:8px;font-size:16px;font-family:inherit;background:#fff;color:#1f2a37}
+  textarea{height:130px;resize:none}
+  .acoes{display:flex;gap:12px}
+  /* estados */
+  .v-form,.nova{display:none}
+  body.form .v-lista,body.form-preenchido .v-lista{display:none}
+  body.form .v-form,body.form-preenchido .v-form{display:block}
+  body.lista-nova .alerta{display:block}
+  body.lista-nova tr.nova{display:table-row}
+</style>
+</head>
+<body class="lista">
+<header><span class="marca">C</span><b>Chamados</b><span class="user"><i>PE</i>Pessoa de Exemplo</span></header>
+<aside><a href="#">Início</a><a href="#" class="on">Chamados</a><a href="#">Relatórios</a><a href="#">Configurações</a></aside>
+<main>
+  <section class="v-lista">
+    <div class="topo"><div><h1>Chamados</h1><p class="sub">Acompanhe os pedidos de suporte da sua equipe.</p></div>
+      <button class="btn" id="novo">+ Novo chamado</button></div>
+    <div class="alerta" id="alerta">Chamado #1043 aberto. Você vai receber as atualizações por e-mail.</div>
+    <div class="painel"><table>
+      <thead><tr><th>Nº</th><th>Título</th><th>Categoria</th><th>Situação</th><th>Aberto em</th></tr></thead>
+      <tbody>
+        <tr class="nova" id="linha-nova"><td>1043</td><td>Impressora do 3º andar sem toner</td><td>Equipamentos</td><td><span class="badge aberto">Aberto</span></td><td>01/12/2026</td></tr>
+        <tr><td>1042</td><td>Acesso à pasta de contratos</td><td>Acessos</td><td><span class="badge andamento">Em andamento</span></td><td>28/11/2026</td></tr>
+        <tr><td>1039</td><td>Monitor piscando na sala 204</td><td>Equipamentos</td><td><span class="badge andamento">Em andamento</span></td><td>25/11/2026</td></tr>
+        <tr><td>1035</td><td>Erro ao gerar relatório mensal</td><td>Sistemas</td><td><span class="badge fechado">Fechado</span></td><td>19/11/2026</td></tr>
+        <tr><td>1031</td><td>Instalar leitor de PDF</td><td>Softwares</td><td><span class="badge fechado">Fechado</span></td><td>12/11/2026</td></tr>
+      </tbody></table></div>
+  </section>
+  <section class="v-form">
+    <div class="topo"><div><h1>Novo chamado</h1><p class="sub">Descreva o problema. A equipe de suporte responde em até um dia útil.</p></div></div>
+    <div class="painel"><form id="form">
+      <div><label for="titulo">Título</label><input id="titulo" placeholder="Resuma o problema em uma frase"></div>
+      <div><label for="categoria">Categoria</label><select id="categoria"><option>Selecione</option><option>Equipamentos</option><option>Acessos</option><option>Sistemas</option></select></div>
+      <div><label for="descricao">Descrição</label><textarea id="descricao" placeholder="O que aconteceu, onde e desde quando"></textarea></div>
+      <div class="acoes"><button type="button" class="btn" id="salvar">Abrir chamado</button><button type="button" class="btn sec">Cancelar</button></div>
+    </form></div>
+  </section>
+</main>
+<script>
+  /* usado pela captura: preenche o formulário */
+  window.preencher = () => {
+    document.getElementById('titulo').value = 'Impressora do 3º andar sem toner';
+    document.getElementById('categoria').selectedIndex = 1;
+    document.getElementById('descricao').value = 'A impressora da copa do 3º andar mostra "toner vazio" desde ontem à tarde.';
+  };
+</script>
+</body>
+</html>

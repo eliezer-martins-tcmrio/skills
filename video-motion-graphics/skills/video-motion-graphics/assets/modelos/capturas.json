@@ -1,0 +1,18 @@
+{
+  "base": "https://ENDERECO-DO-AMBIENTE-DE-TESTES",
+  "pasta": "shots/NOME",
+  "esconder": [".selo-ambiente", ".banner-cookies"],
+  "trocas": [["NOME REAL DA PESSOA", "Pessoa de Exemplo"], ["MATRICULA REAL", "123456"]],
+  "paginas": [
+    { "url": "/CAMINHO-DA-LISTA",
+      "recortes": { "p0-lista": [0, 900] },
+      "medir": { "novo": "#ID-DO-BOTAO", "linha": "table tbody tr" } },
+    { "url": "/CAMINHO-DO-FORMULARIO",
+      "recortes": { "p1-form": [0, 900] },
+      "medir": { "campo": "input, select, textarea", "salvar": "button[type=submit]" } },
+    { "url": "/CAMINHO-DO-FORMULARIO",
+      "acoes": ["document.querySelector('#CAMPO').value = 'Valor de exemplo'"],
+      "recortes": { "p1-form-preenchido": [0, 900] },
+      "medir": { "salvar": "button[type=submit]" } }
+  ]
+}

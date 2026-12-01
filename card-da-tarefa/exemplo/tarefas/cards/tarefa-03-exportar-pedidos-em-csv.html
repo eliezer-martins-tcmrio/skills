@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarefa 3: exportar pedidos em CSV</title>
+<style>
+/* Card da tarefa: decisões de estilo do projeto (exemplo fictício "Loja Modelo").
+   VOZ      trabalho: o card da tarefa para a planning e para quem implementa, direto e completo
+   IDEIA    a ficha de uma tarefa no idioma visual do backoffice (painéis, roxo da marca, etiquetas)
+   FIGURA   a imagem principal da tarefa: o fluxo, as telas ou o mecanismo que ela muda
+   CORES    branco; faixa no roxo da marca #5a3e9e (escuro: --marca #b9a2ec, --faixa #3a2668); tinta azul-escura; coral (--novo) marca o que é novo
+   TIPO     a fonte do sistema (Segoe UI / system-ui); Consolas para nomes de código
+   LAYOUT   faixa com título e fatos; figura larga logo abaixo; seções em colunas acima de 900px, uma coluna no celular */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1b23);--ink:light-dark(#1c2b3a,#e3ebf0);--muted:light-dark(#566475,#9fb1be);--line:light-dark(#dfe5eb,#293a44);--soft:light-dark(#f3f7fa,#162630);--marca:light-dark(#5a3e9e,#b9a2ec);--faixa:light-dark(#5a3e9e,#3a2668);--novo:light-dark(#c13f28,#ff8f78);--novo-bg:light-dark(#fdece8,#3d211a);--ok:light-dark(#1b7a4a,#74d6a2);--ok-bg:light-dark(#e5f4eb,#163426);--warn:light-dark(#7a5800,#f2c955);--warn-bg:light-dark(#fff4d4,#3a3013);--no:light-dark(#b42318,#ff948b);--no-bg:light-dark(#fdeceb,#3e1c1a);--mock-marca:#5a3e9e}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,48px);font-weight:700}
+h2{font-size:clamp(22px,2.6vw,28px);font-weight:700;margin-bottom:6px}
+h3{font-size:17px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 10px}
+ul{margin:0;padding-left:20px}
+li{margin:3px 0}
+code,.c{font-family:Consolas,"Cascadia Mono",ui-monospace,monospace;font-size:.9em;overflow-wrap:anywhere}
+code{background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:0 .3em}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{background:var(--faixa);color:#fff}
+.top .wrap{display:grid;gap:28px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end}
+.top .crumb{font-size:15px;opacity:.85;margin-bottom:10px}
+.top .lead{font-size:18px;margin-top:14px;max-width:62ch}
+.top code{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff}
+.facts{display:grid;gap:10px;margin:0;background:rgba(255,255,255,.1);border-radius:14px;padding:16px 18px}
+.facts div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px}
+.facts dt{opacity:.8;font-size:14px}
+.facts dd{margin:0;font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px 18px;overflow-x:auto;padding:12px max(5vw,16px);white-space:nowrap}
+.nav a{color:var(--marca);text-decoration:none;font-weight:600;font-size:15px;flex:none}
+.nav a:hover{text-decoration:underline}
+@media(max-width:900px){.nav{position:static}.top .wrap{grid-template-columns:minmax(0,1fr)}}
+.sec{border-top:1px solid var(--line)}
+.sub{color:var(--muted);max-width:75ch;margin-bottom:22px}
+.grid2{display:grid;gap:24px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid3{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--soft);border-radius:14px;padding:16px 18px}
+.card h3{color:var(--marca)}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.tag{display:inline-block;border-radius:999px;font-size:12px;font-weight:700;padding:1px 9px;vertical-align:2px;white-space:nowrap}
+.t-novo{color:var(--novo);background:var(--novo-bg)}
+.t-ok{color:var(--ok);background:var(--ok-bg)}
+.t-no{color:var(--no);background:var(--no-bg)}
+.t-alt{color:var(--warn);background:var(--warn-bg)}
+.fig{margin:0}
+.fig .sc{overflow-x:auto;padding-bottom:4px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{color:var(--muted);font-size:14px;margin-top:10px;max-width:90ch}
+.w-big{min-width:760px}
+@media(max-width:860px){.w-mid{min-width:440px}}
+svg text{fill:currentColor;font-family:"Segoe UI",system-ui,sans-serif;font-size:14px}
+svg .mono{font-family:Consolas,ui-monospace,monospace}
+svg .mut{fill:var(--muted)}
+svg .b{font-weight:700}
+svg .big{font-size:19px;font-weight:700}
+svg .box{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+svg .head{fill:var(--soft)}
+svg .grp{fill:var(--soft)}
+svg .ghost{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 4}
+svg .ln{stroke:var(--ink);stroke-width:1.6;fill:none}
+svg .lnok{stroke:var(--ok);stroke-width:2;fill:none}
+svg .lnno{stroke:var(--no);stroke-width:2;fill:none;stroke-dasharray:6 4}
+svg .lnm{stroke:var(--muted);stroke-width:1.6;fill:none}
+svg .mk{fill:var(--ink)}
+svg .mkok{fill:var(--ok)}
+svg .mkno{fill:var(--no)}
+svg .okt{fill:var(--ok);font-weight:700}
+svg .not{fill:var(--no);font-weight:700}
+svg .p-ok{fill:#198754}svg .p-warn{fill:#ffc107}svg .wt{fill:#fff;font-weight:700;font-size:13px}svg .dk{fill:#1f2328;font-weight:700;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:600}
+.scroll{overflow-x:auto}
+.check{list-style:none;padding:0}
+.check li{padding-left:28px;position:relative;margin:7px 0}
+.check li::before{content:"";position:absolute;left:2px;top:4px;width:15px;height:15px;border:2px solid var(--marca);border-radius:4px}
+.warn{border-left:4px solid var(--novo);background:var(--novo-bg);border-radius:0 12px 12px 0;padding:12px 16px}
+.warn b{color:var(--novo)}
+.foot{color:var(--muted);font-size:14px}
+.story{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+@media(max-width:980px){.story{grid-template-columns:minmax(0,1fr)}}
+.story h3{display:flex;gap:10px;align-items:baseline}
+.story h3 small{color:var(--muted);font-weight:400;font-size:14px}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l);display:block;color:var(--muted);font-size:13px}}
+.band+.band{padding-top:0}
+svg .nv{fill:var(--novo-bg);stroke:var(--novo);stroke-width:1.5;stroke-dasharray:6 4}
+svg .nvt{fill:var(--novo);font-weight:700}
+svg .lnv{stroke:var(--novo);stroke-width:1.6;fill:none;stroke-dasharray:6 4}
+svg .mkn{fill:var(--novo)}
+.tbl{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tbl h3{background:var(--soft);padding:12px 16px;margin:0;font-size:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tbl ul{list-style:none;padding:10px 16px 14px;margin:0}
+.tbl li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.tbl li:last-child{border-bottom:0}
+.tbl li span:first-child{overflow-wrap:anywhere}
+.tbl li{align-items:flex-start}
+.tbl li .tag{flex:none;margin-top:2px}
+.tbl .old{color:var(--muted)}
+.tbl .note{padding:0 16px 14px;color:var(--muted);font-size:14px;margin:0}
+.steps{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:s}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative}
+.step b{display:block;margin-bottom:4px}
+.step small{color:var(--muted);font-size:14px;display:block}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.flow .n{background:var(--soft);border-radius:12px;padding:10px 14px;font-weight:600}
+.flow .n.me{background:var(--faixa);color:#fff}
+.flow .n small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.flow .ar{color:var(--muted);font-size:20px}
+/* Mocks: sempre claros, como capturas de tela do sistema; ajuste ao visual real acrescentando regras no fim */
+.mock{color-scheme:light;background:#eef2f6;border:1px solid #cfd8e1;border-radius:12px;overflow:hidden;color:#26354a;font-size:14px;line-height:1.4}
+.mock-bar{background:var(--mock-marca);color:#fff;display:flex;gap:14px;align-items:center;padding:8px 14px;font-size:13px;flex-wrap:wrap}
+.mock-bar b{font-weight:800;letter-spacing:.02em}
+.mock-bar span{opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock-body{padding:14px}
+.m-h{font-size:17px;font-weight:700;margin:0 0 10px;color:#1f2b3d;line-height:1.2}
+.m-panel{background:#fff;border:1px solid #e1e6ec;border-radius:14px;box-shadow:0 1px 2px rgba(8,48,80,.05),0 10px 30px rgba(8,48,80,.06);padding:14px}
+.m-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.m-eye{color:#6b7787;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block}
+.m-title{font-size:20px;font-weight:700;line-height:1.15;margin-top:3px;color:#1f2b3d;display:block}
+.m-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;border-top:1px solid #e1e6ec;margin-top:12px;padding-top:12px}
+.m-meta .l{color:#6b7787;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;display:block}
+.m-meta .v{font-weight:600;font-size:13px;display:block}
+.m-badge{display:inline-block;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700;color:#fff;margin-top:3px}
+.b-ok{background:#198754}.b-warn{background:#ffc107;color:#212529}
+.m-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.m-btn{display:inline-flex;align-items:center;border:1px solid var(--mock-marca);color:var(--mock-marca);border-radius:6px;padding:3px 9px;font-size:12.5px;background:#fff;white-space:nowrap}
+.m-btn.dg{border-color:#dc3545;color:#dc3545}
+.m-btn.pr{background:var(--mock-marca);color:#fff;font-size:13.5px;padding:6px 12px}
+.m-btn.sc{background:#6c757d;border-color:#6c757d;color:#fff;font-size:13.5px;padding:6px 12px}
+.m-btn.is-new{outline:2px dashed #c13f28;outline-offset:3px;font-weight:600}
+.m-btn.is-out{border-style:dashed;border-color:#b9c3cd;color:#9aa6b2;text-decoration:line-through}
+.m-info{background:rgba(13,202,240,.11);border-radius:10px;padding:10px 12px;display:flex;gap:9px;font-weight:500;font-size:13px;margin-top:12px}
+.m-info b{color:#0a8aa6;flex:none}
+.m-info.is-new{outline:2px dashed #c13f28;outline-offset:2px}
+.m-foot{display:flex;gap:8px;border-top:1px solid #e1e6ec;margin-top:12px;padding-top:12px;flex-wrap:wrap}
+.m-toast{border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:10px;font-weight:500}
+.m-toast.ok{background:#d1e7dd;color:#0a3622}
+.m-toast.av{background:#fff3cd;color:#664d03}
+.m-stub{background:#fff;border:1px solid #e1e6ec;border-radius:14px;padding:10px 14px;margin-top:10px;font-size:13px;color:#4a5868;display:flex;justify-content:space-between}
+.m-stub span:last-child{color:#8b97a4}
+.m-new{color:#c13f28;font-size:11px;font-weight:700;margin-left:6px}
+.m-cap{color:#5c6a79;font-size:12px;margin-top:10px}
+.m-label{font-weight:700;font-size:13px;margin-bottom:4px;display:block}
+.m-select{border:1px solid #9fb3c4;border-radius:6px 6px 0 0;padding:6px 10px;background:#fff;display:flex;justify-content:space-between;color:#6b7787}
+.m-menu{border:1px solid #9fb3c4;border-top:0;border-radius:0 0 6px 6px;background:#fff;box-shadow:0 8px 18px rgba(8,48,80,.12)}
+.m-opt{padding:6px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.m-opt+.m-opt{border-top:1px solid #f0f3f6}
+.m-opt.is-new{background:#fdece8;outline:2px dashed #c13f28;outline-offset:-2px;font-weight:600}
+.m-opt.is-out{color:#8b97a4;text-decoration:line-through}
+.m-field{margin-top:10px}
+.m-input{border:1px solid #c9d2db;border-radius:6px;padding:6px 10px;background:#fff;font-size:13px;min-height:32px}
+.m-input.is-locked{background:#e9ecef;color:#6b7787}
+.m-input.is-new,.m-alert.is-new,.m-panel.is-new{outline:2px dashed #c13f28;outline-offset:2px}
+.m-err{color:#b42318;font-size:12px;margin-top:4px}
+.m-alert{border-radius:10px;padding:10px 12px;font-size:13px;margin-top:10px;display:flex;gap:8px;font-weight:500}
+.m-alert.warn{background:#fff3cd;color:#664d03}
+.m-alert.danger{background:#f8d7da;color:#58151c}
+.m-alert.info{background:rgba(13,202,240,.11);color:#055160}
+.m-tbl{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff}
+.m-tbl th{color:#6b7787;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:6px 8px;border-bottom:1px solid #e1e6ec}
+.m-tbl td{padding:6px 8px;border-bottom:1px solid #f0f3f6;color:#26354a}
+.m-tbl tr.is-new td{background:#fdece8}
+.b-no{background:#dc3545}.b-off{background:#6c757d}
+.m-mail{background:#fff;border:1px solid #e1e6ec;border-radius:10px;padding:14px;font-size:13px}
+.m-mail .hd{border-bottom:1px solid #e1e6ec;padding-bottom:8px;margin-bottom:10px;color:#4a5868}
+.m-alert.warn,.m-alert.danger,.m-alert.info{border:0}
+.m-alert b{color:inherit}
+.m-tag{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 8px;text-transform:uppercase;letter-spacing:.06em}
+.m-tag.new{color:var(--novo)}
+.m-sect{font-weight:700;font-size:15px;color:#1f2b3d;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.m-count{background:color-mix(in srgb,var(--mock-marca) 12%,#fff);color:var(--mock-marca);border-radius:999px;font-size:11px;padding:1px 8px;font-weight:700}
+svg .dot{fill:var(--marca)}
+.seq{list-style:none;padding:0;margin:0;counter-reset:q;display:grid;gap:10px}
+.seq li{border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 52px;position:relative;margin:0}
+.seq li::before{counter-increment:q;content:counter(q);position:absolute;left:14px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:13px}
+.seq li b{display:block}
+.seq li span{color:var(--muted);font-size:14px;display:block}
+.seq li.is-new{border:1.5px dashed var(--novo);background:var(--novo-bg)}
+.seq li.is-new::before{background:var(--novo);color:#fff}
+.tbl li>span:last-child:not(:first-child){min-width:min-content;max-width:50%}
+pre{margin:0 0 12px;overflow-x:auto}
+pre code{display:block;padding:10px 12px;font-size:13px;line-height:1.5;overflow-wrap:normal;width:max-content;min-width:100%}
+.m-alert.is-new{outline-offset:2px}
+.m-row-pend td{background:#fdece8}
+.m-chip{display:inline-block;border-radius:999px;font-size:10.5px;font-weight:700;padding:1px 8px;background:#fdece8;color:#c13f28;margin-left:6px;white-space:nowrap}
+.grid2.wide-l{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media(max-width:860px){.grid2.wide-l{grid-template-columns:minmax(0,1fr)}}
+.m-alert>b{flex:none}
+@media(max-width:600px){.m-tbl td{padding:6px 5px}}
+.m-meta .is-new{outline:2px dashed #c13f28;outline-offset:3px;border-radius:4px}
+@media(max-width:600px){.m-tbl th{letter-spacing:0;padding:6px 5px}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <div class="crumb">Relatórios do backoffice · Tarefa 3 de 8 · Sprint 12</div>
+      <h1>Exportar pedidos em CSV</h1>
+      <p class="lead">Na tela Pedidos, o atendente exporta para CSV os pedidos que o filtro mostra, para conferir os envios com a transportadora numa planilha, em vez de copiar a tabela página por página. A exportação <b>respeita o filtro, vai até 10.000 pedidos e fica registrada na auditoria</b>.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Depende de</dt><dd>Tarefa 1 (filtros da lista de pedidos)</dd></div>
+      <div><dt>Anda junto com</dt><dd>Tarefa 4 (exportar clientes), que usa o mesmo <code>GeradorCsv</code></dd></div>
+      <div><dt>Tamanho</dt><dd>Um gerador de CSV, consulta e comando, um botão com permissão e um script de banco</dd></div>
+      <div><dt>Quem usa</dt><dd>Atendente e Supervisor, na tela Pedidos</dd></div>
+      <div><dt>Dados para testar</dt><dd>Homologação, com a massa "pedidos-2025"</dd></div>
+      <div><dt>Branch</dt><dd class="c">feature/relatorios-tarefa-03</dd></div>
+      <div><dt>Referências</dt><dd>RN-11 a RN-14</dd></div>
+    </dl>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Seções">
+  <div class="wrap">
+    <a href="#figura">Tela e fluxo</a><a href="#resumo">Resumo</a><a href="#limite">Limite</a><a href="#formato">Formato</a><a href="#construir">O que construir</a><a href="#testes">Testes</a><a href="#pronto">Pronto</a>
+  </div>
+</nav>
+
+<section class="band" id="figura">
+  <div class="wrap">
+    <h2>Um botão novo exporta exatamente o que o filtro mostra</h2>
+    <p class="sub">À esquerda, a tela Pedidos com o que esta tarefa acrescenta, em coral. À direita, o caminho da exportação: o filtro vem da tarefa 1, e todo o resto é desta tarefa.</p>
+    <div class="grid2" style="align-items:start">
+      <div>
+        <div class="mock" aria-label="Mock da tela Pedidos com o botão novo Exportar CSV e o aviso de limite">
+          <div class="mock-bar"><b>Loja Modelo</b><span>Backoffice · Pedidos</span></div>
+          <div class="mock-body">
+            <p class="m-h">Pedidos</p>
+            <div class="m-panel">
+              <div class="m-meta" style="border-top:0;margin-top:0;padding-top:0">
+                <div><span class="l">Status</span><span class="v">Enviados</span></div>
+                <div><span class="l">De</span><span class="v">01/12/2025</span></div>
+                <div><span class="l">Até</span><span class="v">31/12/2025</span></div>
+              </div>
+              <div class="m-tools"><span class="m-btn pr">Filtrar</span><span class="m-btn is-new">Exportar CSV</span></div>
+              <div class="scroll" style="margin-top:12px">
+                <table class="m-tbl">
+                  <thead><tr><th>Número</th><th>Data</th><th>Cliente</th><th>Valor total</th></tr></thead>
+                  <tbody>
+                    <tr><td>48213</td><td>02/12/2025</td><td>Marina Lopes</td><td>R$ 189,90</td></tr>
+                    <tr><td>48219</td><td>02/12/2025</td><td>Carlos Prado</td><td>R$ 1.234,50</td></tr>
+                    <tr><td>48230</td><td>03/12/2025</td><td>Júlia Rocha</td><td>R$ 72,00</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="m-cap">2.340 pedidos · página 1 de 94</p>
+              <div class="m-alert warn is-new">Refine o filtro: a exportação vai até 10.000 pedidos, e este filtro traz 12.800.</div>
+            </div>
+            <p class="m-cap">O aviso aparece só quando a exportação é recusada pelo limite. O texto é ilustrativo: vale a mensagem do erro <code>ExportacaoAcimaDoLimite</code>.</p>
+          </div>
+        </div>
+      </div>
+      <figure class="fig">
+        <div class="sc">
+          <svg class="w-mid" viewBox="0 0 560 520" role="img" aria-label="Fluxo da exportação: o atendente clica em Exportar CSV; sem a permissão Pedidos.Exportar, a resposta é 403; com ela, os pedidos do filtro são contados; fora de 1 a 10.000, a exportação é recusada com ExportacaoAcimaDoLimite ou ExportacaoSemPedidos; dentro, o GeradorCsv gera o arquivo e a auditoria registra usuário, filtro e total.">
+            <defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+            <rect class="box" x="20" y="20" width="250" height="44" rx="10"/><text x="145" y="47" text-anchor="middle" class="b">Clique em Exportar CSV</text>
+            <path class="ln" d="M145,64 L145,93" marker-end="url(#seta)"/>
+            <rect class="box" x="20" y="96" width="250" height="50" rx="10"/><text x="145" y="126" text-anchor="middle" class="mono" style="font-size:13px">Pedidos.Exportar?</text>
+            <path class="ln" d="M270,121 L317,121" marker-end="url(#seta)"/><text x="293" y="113" text-anchor="middle" class="mut">não</text>
+            <rect x="320" y="96" width="220" height="50" rx="10" style="fill:var(--no-bg);stroke:var(--no);stroke-width:1.5"/><text x="430" y="126" text-anchor="middle" class="not">403</text>
+            <path class="ln" d="M145,146 L145,177" marker-end="url(#seta)"/><text x="153" y="168" class="mut">sim</text>
+            <rect class="box" x="20" y="180" width="250" height="60" rx="10"/><text x="145" y="205" text-anchor="middle" class="b">Conta os pedidos</text><text x="145" y="227" text-anchor="middle" class="mut" style="font-size:13px">mesmo FiltroPedidos, sem carregar</text>
+            <path class="ln" d="M145,240 L145,269" marker-end="url(#seta)"/>
+            <rect class="box" x="20" y="272" width="250" height="50" rx="10"/><text x="145" y="302" text-anchor="middle" class="b">Total entre 1 e 10.000?</text>
+            <path class="ln" d="M270,297 L317,297" marker-end="url(#seta)"/><text x="293" y="289" text-anchor="middle" class="mut">não</text>
+            <rect x="320" y="264" width="220" height="66" rx="10" style="fill:var(--no-bg);stroke:var(--no);stroke-width:1.5"/><text x="430" y="292" text-anchor="middle" class="mono" style="fill:var(--no);font-size:12.5px">ExportacaoAcimaDoLimite</text><text x="430" y="315" text-anchor="middle" class="mono" style="fill:var(--no);font-size:12.5px">ExportacaoSemPedidos</text>
+            <path class="ln" d="M145,322 L145,351" marker-end="url(#seta)"/><text x="153" y="342" class="mut">sim</text>
+            <rect class="grp" x="20" y="354" width="520" height="146" rx="14"/>
+            <text x="38" y="380" class="b">Carrega, gera e devolve o arquivo</text>
+            <rect class="box" x="38" y="394" width="236" height="88" rx="10"/><text x="56" y="422" class="b mono">GeradorCsv</text><text x="56" y="446" class="mut" style="font-size:13px">ponto e vírgula, UTF-8 com BOM</text><text x="56" y="466" class="mut" style="font-size:13px">sem a coluna de CPF</text>
+            <rect class="box" x="290" y="394" width="232" height="88" rx="10"/><text x="308" y="422" class="b">Auditoria</text><text x="308" y="446" class="mut" style="font-size:13px">usuário, filtro aplicado</text><text x="308" y="466" class="mut" style="font-size:13px">e quantidade de pedidos</text>
+          </svg>
+        </div>
+        <figcaption>O limite é conferido com uma contagem, antes de carregar os pedidos: recusar depois de carregar 50 mil pedidos esgota a memória do servidor.</figcaption>
+      </figure>
+    </div>
+    <p class="foot" style="margin-top:12px">Mocks são apoio visual, no estilo do sistema, com dados fictícios; não são fonte de verdade.</p>
+  </div>
+</section>
+
+<section class="band sec" id="resumo">
+  <div class="wrap">
+    <h2>Resumo</h2>
+    <div class="cards">
+      <div class="card"><h3>O que é</h3><p>O botão "Exportar CSV" na tela Pedidos, <code>ExportarPedidosCsv</code> na aplicação, o <code>GeradorCsv</code> e a permissão <code>Pedidos.Exportar</code>.</p></div>
+      <div class="card"><h3>Por que</h3><p>Para conferir os envios com a transportadora, o atendente hoje copia a tabela página por página.</p></div>
+      <div class="card"><h3>A regra</h3><p>O CSV traz exatamente os pedidos do filtro, na ordem da tela, até 10.000; acima disso, ou sem pedidos, a exportação é recusada.</p></div>
+      <div class="card"><h3>Ponto delicado</h3><p>Reaproveitar a consulta do filtro, sem uma segunda só para o CSV, e contar antes de carregar.</p></div>
+      <div class="card"><h3>Pronto quando</h3><p>O arquivo bate com a tela e abre certo no Excel, sem CPF; o limite e a permissão valem, e cada exportação fica na auditoria.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="limite">
+  <div class="wrap">
+    <h2>O limite é conferido antes de carregar os pedidos</h2>
+    <p class="sub">A consulta conta os pedidos do mesmo <code>FiltroPedidos</code> da tela. Só se o total estiver entre 1 e 10.000 o comando carrega os pedidos e gera o arquivo.</p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Filtro</th><th>Pedidos</th><th>Resultado</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Filtro">Enviados, dezembro de 2025</td><td data-l="Pedidos">2.340</td><td data-l="Resultado"><span class="tag t-ok">arquivo</span> <code>pedidos-2025-12-01-a-2025-12-31.csv</code></td></tr>
+          <tr><td data-l="Filtro">O ano inteiro</td><td data-l="Pedidos">12.800</td><td data-l="Resultado"><span class="tag t-no">recusado</span> <code>ExportacaoAcimaDoLimite(12800)</code>; a tela pede para refinar o filtro</td></tr>
+          <tr><td data-l="Filtro">Um dia sem vendas</td><td data-l="Pedidos">0</td><td data-l="Resultado"><span class="tag t-no">recusado</span> <code>ExportacaoSemPedidos</code></td></tr>
+          <tr><td data-l="Filtro">Sem período</td><td data-l="Pedidos">até 10.000</td><td data-l="Resultado"><span class="tag t-ok">arquivo</span> <code>pedidos-{data de hoje}.csv</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="formato">
+  <div class="wrap">
+    <h2>O arquivo abre certo no Excel, e o CPF fica de fora</h2>
+    <p class="sub">Sem BOM, os acentos quebram; com vírgula como separador, o valor decimal parte as colunas. Por isso o formato é fixo e testado no <code>GeradorCsv</code>.</p>
+    <div class="grid2">
+      <div class="tbl">
+        <h3>Sai no CSV <span class="tag t-ok">7 colunas</span></h3>
+        <ul>
+          <li><span>Número, Data, Cliente, Status</span><span>data em dd/MM/aaaa</span></li>
+          <li><span>Valor total</span><span>vírgula decimal, duas casas, sem milhar</span></li>
+          <li><span>Transportadora, Código de rastreio</span><span>como na tela</span></li>
+          <li><span>Campo com ponto e vírgula ou aspas</span><span>entre aspas</span></li>
+        </ul>
+        <p class="note">Separador ponto e vírgula, codificação UTF-8 com BOM.</p>
+      </div>
+      <div class="tbl">
+        <h3>Não sai <span class="tag t-no">RN-14</span></h3>
+        <ul>
+          <li><span>CPF do cliente</span><span>dado pessoal</span></li>
+        </ul>
+        <p class="note">O nome do cliente sai. Exemplo de linha, com dados fictícios:</p>
+        <pre><code>48219;02/12/2025;Carlos Prado;Enviado;1234,50;Rápida Log;RL0099812BR</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="construir">
+  <div class="wrap">
+    <h2>O que construir, camada por camada</h2>
+    <p class="sub">Ordem sugerida: <code>GeradorCsv</code> com os testes, consulta, comando, tela e script de banco. Há um script de banco, para a permissão.</p>
+    <div class="grid2">
+      <div>
+        <h3>Domínio · <code>src/Loja.Dominio</code></h3>
+        <ul class="check">
+          <li><code>Exportacao/GeradorCsv.cs</code> (novo): gera o CSV a partir de colunas e linhas, no formato da RN-13</li>
+          <li><code>Pedidos/FiltroPedidos.cs</code>: <code>ParaDescricao()</code>, o texto do filtro para a auditoria</li>
+        </ul>
+        <h3 style="margin-top:20px">Aplicação · <code>src/Loja.Aplicacao</code></h3>
+        <ul class="check">
+          <li><code>Pedidos/ExportarPedidosCsv.cs</code> (novo): <code>Query</code> conta e recusa fora do limite; <code>Command</code> carrega, gera e grava a auditoria</li>
+          <li><code>Auditoria/TipoEventoAuditoria.cs</code>: valor novo <code>ExportacaoPedidos</code></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Web · <code>src/Loja.Web</code></h3>
+        <ul class="check">
+          <li><code>Views/Pedidos/Index.cshtml</code>: botão "Exportar CSV", só com a permissão, levando o filtro atual</li>
+          <li><code>Controllers/PedidosController.cs</code>: ação <code>ExportarCsv</code> (GET), que devolve o arquivo ou o aviso do limite</li>
+        </ul>
+        <h3 style="margin-top:20px">Banco</h3>
+        <ul class="check">
+          <li><code>scripts/2026-01-15-permissao-pedidos-exportar.sql</code>: permissão <code>Pedidos.Exportar</code> para Atendente e Supervisor</li>
+        </ul>
+      </div>
+    </div>
+    <div class="warn" style="margin-top:22px">
+      <p><b>Não pode escapar</b></p>
+      <ul>
+        <li><b>A consulta é a do filtro:</b> reaproveite <code>FiltroPedidos</code>, da tarefa 1. Uma consulta só para o CSV acaba divergindo da tela.</li>
+        <li><b>Contar antes de carregar:</b> recusar depois de carregar os pedidos esgota a memória do servidor.</li>
+        <li><b>Conflito com a tarefa 4:</b> esta cria o <code>GeradorCsv</code> e a 4 só o consome. Combine a assinatura antes de a 4 começar.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="testes">
+  <div class="wrap">
+    <h2>Testes: o formato no gerador, as regras no comando</h2>
+    <div class="grid2">
+      <div>
+        <h3><code>GeradorCsvTests</code> (novo)</h3>
+        <ul class="check">
+          <li><b>Formato:</b> valor 1234,5 sai <code>1234,50</code>; data 05/01/2026 sai <code>05/01/2026</code>; nome com acento, arquivo em UTF-8 com BOM</li>
+          <li><b>Aspas:</b> nome com ponto e vírgula sai entre aspas</li>
+        </ul>
+      </div>
+      <div>
+        <h3><code>ExportarPedidosCsvTests</code> (novo)</h3>
+        <ul class="check">
+          <li><b>Filtro:</b> 2.340 pedidos geram o cabeçalho e 2.340 linhas, na ordem da tela</li>
+          <li><b>Limite:</b> 10.001 pedidos dão <code>ExportacaoAcimaDoLimite(10001)</code> sem carregar os pedidos; filtro vazio dá <code>ExportacaoSemPedidos</code></li>
+          <li><b>Dados pessoais:</b> o CPF não aparece no arquivo</li>
+          <li><b>Auditoria:</b> registro com o usuário, o filtro e a quantidade</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="pronto">
+  <div class="wrap">
+    <h2>Pronto é quando o arquivo bate com a tela e abre certo no Excel</h2>
+    <div class="grid2">
+      <div>
+        <h3>Conferir na homologação, com uma conta de Atendente</h3>
+        <ul class="check">
+          <li>Filtrar "Enviados" de 01/12/2025 a 31/12/2025 e exportar: baixa <code>pedidos-2025-12-01-a-2025-12-31.csv</code>, com 2.340 linhas</li>
+          <li>Abrir no Excel: acentos e valores certos, uma coluna por campo</li>
+          <li>Filtrar o ano inteiro (12.800 pedidos) e exportar: aviso para refinar o filtro</li>
+          <li>Com uma conta sem a permissão: o botão não aparece, e a ação responde 403</li>
+          <li>Na auditoria: registro com o usuário, o filtro e 2.340 pedidos</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Fora desta tarefa</h3>
+        <div class="scroll">
+          <table>
+            <tbody>
+              <tr><td>Exportação em Excel (.xlsx)</td><td>Tarefa 6</td></tr>
+              <tr><td>Exportação agendada por e-mail</td><td>Tarefa 8</td></tr>
+              <tr><td>Exportação de clientes</td><td>Tarefa 4</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="foot" style="margin-top:28px">Fonte: <code>exemplo/tarefas/2026-01-15-tarefa-03-exportar-pedidos-em-csv.md</code>, uma especificação fictícia. Esta página é um apoio para a planning e para quem implementa: diagramas e mocks ilustram, e em caso de dúvida vale a especificação.</p>
+  </div>
+</section>
+
+</body>
+</html>

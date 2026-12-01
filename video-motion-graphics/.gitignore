@@ -1,0 +1,9 @@
+# Arquivos gerados ao testar a skill dentro do repositório
+tmp/
+stills/
+captures/
+.tools/
+*.wav
+node_modules/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Exemplo — Como abrir um chamado</title>
+<link rel="stylesheet" href="motion.css">
+<style>
+  /* cena própria: as etapas do chamado, no lugar do navegador */
+  #ev .card{top:200px;width:360px;height:360px;flex-direction:column}
+</style>
+</head>
+<body>
+<script src="engine.js"></script>
+<script>
+/* Vídeo de exemplo, só com trilha: como abrir um chamado no app de exemplo (app-exemplo.html).
+   Telas em shots/exemplo/, capturadas por: node capturar.mjs capturas-exemplo.json
+   Coordenadas em px CSS da página (largura 1440), tiradas das medidas que a captura imprime.
+   Tempos do roteiro sem as pausas de leitura; eventos-chave na grade de 0,5 s. */
+const SH='shots/exemplo/';
+const STEPS=[
+  {t:'Abra a lista',d:`Em ${B}Chamados${_B}, veja os pedidos da equipe e a situação de cada um.`,a:4.0,b:10.5,lab:'Lista'},
+  {t:'Descreva o problema',d:`Clique em ${B}Novo chamado${_B}, preencha título, categoria e descrição e clique em ${B}Abrir chamado${_B}.`,a:10.5,b:17.0,lab:'Pedido'},
+  {t:'Acompanhe',d:`O chamado entra no topo da lista como ${B}Aberto${_B}, e as atualizações chegam por e-mail.`,a:17.0,b:25.0,lab:'Acompanhamento'},
+  {t:'Depois de aberto',d:'O suporte assume o chamado, resolve o problema e fecha o pedido. Você acompanha cada etapa.',a:25.0,b:31.85,lab:'Etapas'},
+];
+const SCREENS=[
+  {img:SH+'c0-lista.png',H:900,url:'/chamados',a:4.0,b:10.65,
+   cam:[[4.0,[720,450,1]],[7.0,[720,450,1]],[8.2,[990,250,1.6],'io'],[10.65,[1000,230,1.75],'io']]},
+  {img:SH+'c1-form.png',H:900,url:'/chamados/novo',a:10.35,b:17.15,swap:[[13.0,SH+'c2-preenchido.png']],
+   cam:[[10.35,[720,450,1.15]],[11.2,[720,450,1],'out'],[12.5,[705,430,1.3],'io'],[15.0,[705,430,1.3]],[16.0,[450,600,1.6],'io'],[17.15,[450,600,1.65],'io']]},
+  {img:SH+'c3-lista-nova.png',H:900,url:'/chamados',a:18.3,b:25.15,
+   cam:[[18.3,[720,450,1.05]],[19.0,[720,450,1],'out'],[20.0,[815,330,1.15],'io'],[25.15,[815,330,1.15]]]},
+];
+const RINGS=[
+  {s:0,r:[274,189,1122,288],a:5.5,b:7.0},                 // a tabela
+  {s:0,r:[1226,109,170,45],a:8.0,b:9.6,rad:12},           // botão Novo chamado
+  {s:1,r:[309,247,792,324],a:13.5,b:15.0},                // os três campos
+  {s:1,r:[309,597,152,47],a:15.5,b:16.8,rad:12},          // Abrir chamado
+  {s:2,r:[274,189,1122,55],a:20.0,b:21.8,rad:12},         // aviso de sucesso
+  {s:2,r:[275,313,1120,60],a:22.0,b:24.5,rad:10},         // linha nova
+];
+const CHIPS=[
+  {s:0,p:[835,189],o:[-160,-60],txt:'Seus chamados e a situação de cada um',ic:'≡',a:5.5,b:7.0},
+  {s:1,p:[960,247],o:[-200,-70],txt:'Título, categoria e descrição',ic:'✎',a:13.5,b:15.0},
+  {s:2,p:[835,244],o:[-170,64],txt:'Confirmação na tela e por e-mail',ic:'✓',a:20.5,b:21.8},
+  {s:2,p:[940,343],o:[-60,76],txt:'Novo chamado no topo, como Aberto',ic:'↑',a:22.5,b:24.5},
+];
+const CURSOR=[
+  {s:0,a:7.5,b:9.8,keys:[[7.5,[900,600]],[8.6,[1300,131],'io'],[9.8,[1300,131]]]},
+  {s:1,a:15.5,b:17.0,keys:[[15.5,[800,720]],[16.2,[385,620],'io'],[17.0,[385,620]]]},
+];
+const CLICKS=[{t:9.0,s:0},{t:16.5,s:1}];
+
+/* ---------- cena própria: as três etapas do chamado ---------- */
+const ETAPAS=[['1','Aberto','O pedido chega à fila do suporte, e você recebe a confirmação por e-mail.'],
+  ['2','Em andamento','Alguém do suporte assume o chamado e pode pedir mais detalhes.'],
+  ['3','Fechado','O problema foi resolvido. O chamado fica no histórico para consulta.']];
+const EVH=`<div class="cena" id="ev">
+  <div class="ck" id="ev-k" style="position:absolute;top:40px">Depois de aberto</div>
+  <div class="ct" id="ev-t" style="position:absolute;top:72px">Cada chamado passa por <b>três etapas</b></div>
+  ${ETAPAS.map(([n,h,p],i)=>`<div class="card" id="ev-c${i}" style="left:${i*400}px"><i>${n}</i><div><h4>${h}</h4><p>${p}</p></div><span class="hl" id="ev-h${i}"></span></div>`).join('')}
+</div>`;
+const CENA=[25.2,31.6], POP=[25.5,26.0,26.5], LUZ=[27.0,28.5,30.0];
+function cena(t){
+  const [a,b]=CENA, vis=t>=a&&t<=b; $('ev').style.display=vis?'block':'none'; if(!vis) return;
+  css($('ev'),{opacity:prog(t,a,a+.3)*(1-prog(t,b-.4,b,'in'))});
+  css($('ev-k'),{opacity:prog(t,a+.1,a+.5),transform:`translateY(${22*(1-prog(t,a+.1,a+.65,'out'))}px)`});
+  css($('ev-t'),{opacity:prog(t,a+.2,a+.6),transform:`translateY(${26*(1-prog(t,a+.2,a+.75,'out'))}px)`});
+  ETAPAS.forEach((_,i)=>{
+    const p=prog(t,POP[i],POP[i]+.45,'back');
+    css($('ev-c'+i),{opacity:Math.min(1,prog(t,POP[i],POP[i]+.3)*1.4),transform:`scale(${.88+.12*p})`});
+    const ate=i<ETAPAS.length-1?LUZ[i+1]:b;
+    css($('ev-h'+i),{opacity:prog(t,LUZ[i],LUZ[i]+.3)*(1-prog(t,ate-.1,ate+.2))});
+  });
+}
+
+startVideo({
+  intro:{kicker:'Sistema de Chamados · Tutorial',lines:'Como abrir um|*chamado',sub:'Do pedido ao acompanhamento, em 4 passos.'},
+  outro:{at:31.85,kicker:'Pronto!',lines:'Seu *chamado|está aberto.',size:106,
+    sub:'Acompanhe tudo em <b style="color:#fff;font-weight:400">Chamados</b>.'},
+  marca:{host:'chamados'},   // logos: os do TCMRio, padrão do motor (brand/)
+  steps:STEPS, screens:SCREENS, rings:RINGS, chips:CHIPS, cursor:CURSOR, clicks:CLICKS,
+  veils:[[10.2,10.5,10.9]],
+  success:{a:17.0,out:[18.3,18.8],h:'Chamado aberto!',p:'A equipe de suporte recebe o pedido na hora.'},
+  away:[[25.0,40.0]],
+  stageHTML:EVH, scenes:[cena],
+  /* pausas de leitura [início, fim, segundos a mais], no trecho em que cada etiqueta ou cartão já está parado */
+  holds:[[1.9,3.1,1.0],[5.95,6.75,1.0],[13.95,14.75,1.0],[20.95,21.55,1.0],[22.95,24.25,0.5],
+    [27.2,28.3,1.0],[28.7,29.8,1.0],[30.2,30.9,0.5],[33.9,34.5,0.5]],
+  /* o resto do som (cliques, whooshes, sino, trilha) sai da própria timeline; aqui só os pops dos cartões */
+  sfx:{pops:[...CHIPS.map(c=>c.a),...POP]},
+});
+</script>
+</body>
+</html>

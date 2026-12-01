@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>NOME DO SISTEMA — TÍTULO DO VÍDEO (narrado)</title>
+<link rel="stylesheet" href="motion.css">
+</head>
+<body>
+<!-- ordem: falas, durações (geradas por voz.mjs; se faltar, o motor estima), motor -->
+<script src="NOME-falas.js"></script>
+<script src="NOME-voz.js"></script>
+<script src="engine.js"></script>
+<script>
+/* Modelo de vídeo narrado. Copie como <nome>.html, ao lado de <nome>-falas.js, e troque NOME e o que está em MAIÚSCULAS.
+   Os tempos não são fixos: saem da duração de cada fala.
+   - N.fala(id, min): agenda a fala na batida seguinte à anterior, nunca antes de min.
+   - N.em(id, 'palavra'): instante em que a palavra é dita. N.fim(id): fim da fala. FT[id]: início da fala.
+   - up(t): arredonda para a batida seguinte (grade de 0,5 s).
+   Sem a voz gerada, rode node voz.mjs estimar NOME para montar e revisar com stills; o build sintetiza a voz de verdade.
+   API completa: references/roteiro.md (seção 8) e references/narracao.md da skill. */
+const SH='shots/NOME/';
+const N=narracao(), {FT}=N;
+
+N.fala('abertura',.5);
+const S1=4.0;                                   // 1. primeira tela
+N.fala('passo1',S1+1.0); N.fala('clique1');
+const CLK1=up(N.fim('clique1'));                // o clique acontece logo depois de dito
+const S2=up(CLK1+.5);                           // 2. segunda tela
+N.fala('passo2',S2+1.0);
+const S3=up(N.agora()+.5);                      // 3. terceira tela
+N.fala('passo3',S3+1.0);
+const O=up(N.agora()+1.0);                      // encerramento
+N.fala('encerramento',O+1.0);
+const D=up(N.fim('encerramento')+2.0);
+
+const STEPS=[
+  {t:'TÍTULO CURTO',d:`Uma frase, com ${B}o nome do botão${_B}.`,a:S1,b:S2,lab:'RÓTULO'},
+  {t:'TÍTULO CURTO',d:'Uma frase.',a:S2,b:S3,lab:'RÓTULO'},
+  {t:'TÍTULO CURTO',d:'Uma frase.',a:S3,b:O,lab:'RÓTULO'},
+];
+const SCREENS=[
+  {img:SH+'n0-TELA.png',H:900,url:'/CAMINHO',a:S1,b:S2+.15,
+   cam:[[S1,[720,450,1]],[FT.clique1-.3,[720,450,1]],[FT.clique1+.9,[1000,250,1.6],'io'],[S2+.15,[1000,250,1.6]]]},
+  {img:SH+'n1-TELA.png',H:900,url:'/CAMINHO',a:S2-.15,b:S3+.15,
+   cam:[[S2-.15,[720,450,1.15]],[S2+.7,[720,450,1],'out'],[S3+.15,[720,450,1]]]},
+  {img:SH+'n2-TELA.png',H:900,url:'/CAMINHO',a:S3-.15,b:O+.5,
+   cam:[[S3-.15,[720,450,1.15]],[S3+.7,[720,450,1],'out'],[O+.5,[720,450,1]]]},
+];
+const RINGS=[
+  {s:0,r:[100,200,800,300],a:N.em('passo1','você vê'),b:FT.clique1},     // em(): uma palavra que está na fala
+  {s:0,r:[1200,100,180,45],a:N.em('clique1','clique'),b:CLK1+.4,rad:12},
+];
+const CHIPS=[
+  {s:0,p:[500,200],o:[-160,-60],txt:'O QUE ESTA ÁREA MOSTRA',ic:'≡',a:N.em('passo1','O QUE'),b:FT.clique1},
+];
+const CURSOR=[
+  {s:0,a:CLK1-1.4,b:CLK1+.6,keys:[[CLK1-1.4,[900,600]],[CLK1-.3,[1290,122],'io'],[CLK1+.6,[1290,122]]]},
+];
+const CLICKS=[{t:CLK1,s:0}];
+
+startVideo({
+  intro:{kicker:'NOME DO SISTEMA · Tutorial',lines:'Como FAZER|*ALGUMA COISA',sub:'Em três passos.'},
+  outro:{at:O-.15,kicker:'Pronto!',lines:'FRASE DE|*ENCERRAMENTO.',size:106,
+    sub:'Tudo em <b style="color:#fff;font-weight:400">NOME DA TELA</b>.'},
+  duration:D,
+  marca:{host:'ENDERECO-DO-SISTEMA'},
+  steps:STEPS, screens:SCREENS, rings:RINGS, chips:CHIPS, cursor:CURSOR, clicks:CLICKS,
+  veils:[[S2-.3,S2,S2+.4],[S3-.3,S3,S3+.4]],
+  narracao:N,   // sem holds: o tempo de leitura vem das falas; a trilha fica leve e abaixa sob a voz
+});
+</script>
+</body>
+</html>

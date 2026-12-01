@@ -1,0 +1,6 @@
+# Copie como .gitignore na pasta do vídeo. Ficam fora do Git os arquivos que o build recria.
+tmp/
+stills/
+captures/
+.tools/
+*.wav

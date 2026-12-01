@@ -1,0 +1,14 @@
+{
+  "name": "video-motion-graphics",
+  "owner": { "name": "TCMRio" },
+  "metadata": {
+    "description": "Skill de vídeos tutoriais em motion graphics para as equipes do TCMRio."
+  },
+  "plugins": [
+    {
+      "name": "video-motion-graphics",
+      "source": "./",
+      "description": "Vídeos tutoriais em motion graphics com a identidade do TCMRio: telas reais, trilha sintetizada, efeitos na batida e narração opcional com legenda."
+    }
+  ]
+}

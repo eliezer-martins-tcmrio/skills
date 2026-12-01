@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>NOME DO SISTEMA — TÍTULO DO VÍDEO</title>
+<link rel="stylesheet" href="motion.css">
+</head>
+<body>
+<script src="engine.js"></script>
+<script>
+/* Modelo de vídeo só com trilha. Copie como <nome>.html na pasta do vídeo e troque tudo o que está em MAIÚSCULAS.
+   - Telas em shots/<nome>/, capturadas antes (capturar.mjs ou snap.js + shoot.mjs). H = altura do recorte em px CSS.
+   - Coordenadas em px CSS da página capturada (largura 1440), copiadas das medidas que a captura imprime:
+     r = [x, y, largura, altura] (destaque), p = [x, y] (ponto da etiqueta), cam = [cx, cy, zoom].
+   - Tempos em segundos do roteiro, SEM as pausas de leitura. Trocas de tela, cliques e entradas de etiqueta na grade
+     de 0,5 s. Abertura de 0 a 4 s; o primeiro passo começa em 4,0.
+   - Revise com: node render.mjs stills 2,8,15 <nome>.html   (tempos do vídeo final, já com as pausas)
+   API completa: references/roteiro.md da skill. */
+const SH='shots/NOME/';
+
+const STEPS=[   // de 3 a 7 passos; a = início, b = fim (o b de um passo é o a do seguinte)
+  {t:'TÍTULO CURTO',d:`Uma frase. Use ${B}negrito${_B} para o nome do botão ou da tela.`,a:4.0,b:11.0,lab:'RÓTULO'},
+  {t:'TÍTULO CURTO',d:'Uma frase.',a:11.0,b:18.0,lab:'RÓTULO'},
+  {t:'TÍTULO CURTO',d:'Uma frase.',a:18.0,b:25.0,lab:'RÓTULO'},
+];
+const SCREENS=[ // uma entrada por tela; a tela entra um pouco antes do passo e sai um pouco depois (±0,15 s)
+  {img:SH+'p0-TELA.png',H:900,url:'/CAMINHO',a:4.0,b:11.15,
+   cam:[[4.0,[720,450,1]],[7.0,[720,450,1]],[8.0,[900,300,1.5],'io'],[11.15,[900,300,1.5]]]},
+  {img:SH+'p1-TELA.png',H:900,url:'/CAMINHO',a:10.85,b:18.15,
+   // swap: troca a imagem no instante dado (por exemplo, o formulário vazio e depois preenchido)
+   swap:[[13.0,SH+'p1-TELA-PREENCHIDA.png']],
+   cam:[[10.85,[720,450,1.15]],[11.7,[720,450,1],'out'],[13.0,[700,430,1.3],'io'],[18.15,[700,430,1.3]]]},
+  {img:SH+'p2-TELA.png',H:900,url:'/CAMINHO',a:17.85,b:25.15,
+   cam:[[17.85,[720,450,1.15]],[18.7,[720,450,1],'out'],[25.15,[720,450,1]]]},
+];
+const RINGS=[   // destaques: s = índice da tela, r = [x, y, largura, altura], rad = raio da borda
+  {s:0,r:[100,200,800,300],a:5.5,b:7.0},
+  {s:0,r:[1200,100,180,45],a:8.0,b:9.5,rad:12},
+];
+const CHIPS=[   // etiquetas de até ~35 caracteres; p = ponto apontado, o = deslocamento da etiqueta, ic = ícone
+  {s:0,p:[500,200],o:[-160,-60],txt:'O QUE ESTA ÁREA MOSTRA',ic:'≡',a:5.5,b:7.0},
+];
+const CURSOR=[  // o cursor chega ao botão 0,3 s antes do clique e fica até depois dele
+  {s:0,a:8.0,b:10.0,keys:[[8.0,[900,600]],[8.7,[1290,122],'io'],[10.0,[1290,122]]]},
+];
+const CLICKS=[{t:9.0,s:0}];
+
+startVideo({
+  intro:{kicker:'NOME DO SISTEMA · Tutorial',lines:'Como FAZER|*ALGUMA COISA',sub:'Em três passos.'},   // * = palavra em destaque, | = quebra
+  outro:{at:25.0,kicker:'Pronto!',lines:'FRASE DE|*ENCERRAMENTO.',size:106,
+    sub:'Tudo em <b style="color:#fff;font-weight:400">NOME DA TELA</b>.'},
+  marca:{host:'ENDERECO-DO-SISTEMA'},   // logos do TCMRio por padrão; logo da unidade: veja marca.logos em references/roteiro.md
+  steps:STEPS, screens:SCREENS, rings:RINGS, chips:CHIPS, cursor:CURSOR, clicks:CLICKS,
+  veils:[[10.7,11.0,11.4]],             // clarão na troca de tela [início, pico, fim]
+  success:{a:18.0,out:[19.5,20.0],h:'TUDO CERTO!',p:'O QUE ACONTECE DEPOIS.'},
+  // pausas de leitura [início, fim, segundos a mais]: no trecho em que uma etiqueta ou um texto já está parado
+  holds:[[1.9,3.1,1.0],[5.95,6.75,1.0]],
+  sfx:{pops:CHIPS.map(c=>c.a)},
+});
+</script>
+</body>
+</html>

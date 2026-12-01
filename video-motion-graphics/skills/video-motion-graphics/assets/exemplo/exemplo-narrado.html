@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Exemplo narrado — Como abrir um chamado</title>
+<link rel="stylesheet" href="motion.css">
+</head>
+<body>
+<!-- ordem: falas, durações (geradas por voz.mjs; se faltar, o motor estima), motor -->
+<script src="exemplo-narrado-falas.js"></script>
+<script src="exemplo-narrado-voz.js"></script>
+<script src="engine.js"></script>
+<script>
+/* Vídeo narrado de exemplo. Os tempos não são fixos: saem da duração de cada fala. fala(id, min) agenda a fala na
+   batida seguinte à anterior; em(id, palavra) dá o instante em que a palavra é dita. Destaques, etiquetas, cliques e
+   passos se apoiam nesses instantes, então acompanham a voz quando um texto muda. */
+const SH='shots/exemplo/';
+const N=narracao(), {FT}=N;
+
+N.fala('abertura',.5);
+const S1=4.0;                                   // 1. a lista
+N.fala('lista',S1+1.0); N.fala('novo');
+const CLK1=up(N.fim('novo'));                   // clique em Novo chamado logo depois de dito
+const S2=up(CLK1+.5);                           // 2. o formulário
+N.fala('form',S2+1.0);
+const CLK2=up(N.fim('form'));                   // clique em Abrir chamado
+const S3=up(CLK2+.5);                           // 3. acompanhamento (com o selo de sucesso)
+N.fala('acompanhar',S3+2.0);
+const O=up(N.agora()+1.0);                      // encerramento
+N.fala('encerramento',O+1.0);
+const D=up(N.fim('encerramento')+2.0);
+
+const STEPS=[
+  {t:'Abra a lista',d:`Em ${B}Chamados${_B}, veja os pedidos da equipe e a situação de cada um.`,a:S1,b:S2,lab:'Lista'},
+  {t:'Descreva o problema',d:`Preencha título, categoria e descrição e clique em ${B}Abrir chamado${_B}.`,a:S2,b:S3,lab:'Pedido'},
+  {t:'Acompanhe',d:`O chamado entra no topo da lista como ${B}Aberto${_B}, e as atualizações chegam por e-mail.`,a:S3,b:O,lab:'Acompanhamento'},
+];
+const SCREENS=[
+  {img:SH+'c0-lista.png',H:900,url:'/chamados',a:S1,b:S2+.15,
+   cam:[[S1,[720,450,1]],[FT.novo-.3,[720,450,1]],[FT.novo+.9,[990,250,1.6],'io'],[S2+.15,[1000,230,1.75],'io']]},
+  {img:SH+'c1-form.png',H:900,url:'/chamados/novo',a:S2-.15,b:S3+.15,swap:[[N.em('form','título'),SH+'c2-preenchido.png']],
+   cam:[[S2-.15,[720,450,1.15]],[S2+.7,[720,450,1],'out'],[FT.form+.5,[705,430,1.3],'io'],[CLK2-1.3,[705,430,1.3]],[CLK2-.3,[450,600,1.6],'io'],[S3+.15,[450,600,1.65]]]},
+  {img:SH+'c3-lista-nova.png',H:900,url:'/chamados',a:S3+1.5,b:O+.5,
+   cam:[[S3+1.5,[720,450,1.05]],[S3+2.2,[720,450,1],'out'],[FT.acompanhar+.5,[815,330,1.15],'io'],[O+.5,[815,330,1.15]]]},
+];
+const RINGS=[
+  {s:0,r:[274,189,1122,288],a:N.em('lista','pedidos'),b:FT.novo},
+  {s:0,r:[1226,109,170,45],a:N.em('novo','Novo chamado'),b:CLK1+.4,rad:12},
+  {s:1,r:[309,247,792,324],a:N.em('form','título'),b:N.em('form','Abrir chamado')},
+  {s:1,r:[309,597,152,47],a:N.em('form','Abrir chamado'),b:CLK2+.4,rad:12},
+  {s:2,r:[275,313,1120,60],a:N.em('acompanhar','topo'),b:O-.3,rad:10},
+  {s:2,r:[274,189,1122,55],a:N.em('acompanhar','e-mail'),b:O-.3,rad:12},
+];
+const CHIPS=[
+  {s:0,p:[835,189],o:[-160,-60],txt:'Pedidos da equipe',ic:'≡',a:N.em('lista','situação'),b:FT.novo},
+  {s:2,p:[940,343],o:[-60,76],txt:'Aberto, no topo da lista',ic:'↑',a:N.em('acompanhar','Aberto'),b:O-.3},
+];
+const CURSOR=[
+  {s:0,a:CLK1-1.4,b:CLK1+.6,keys:[[CLK1-1.4,[900,600]],[CLK1-.3,[1300,131],'io'],[CLK1+.6,[1300,131]]]},
+  {s:1,a:CLK2-1.4,b:CLK2+.5,keys:[[CLK2-1.4,[800,720]],[CLK2-.3,[385,620],'io'],[CLK2+.5,[385,620]]]},
+];
+const CLICKS=[{t:CLK1,s:0},{t:CLK2,s:1}];
+
+startVideo({
+  intro:{kicker:'Sistema de Chamados · Tutorial',lines:'Como abrir um|*chamado',sub:'Em três passos.'},
+  outro:{at:O-.15,kicker:'Pronto!',lines:'Agora é só|*acompanhar.',size:106,
+    sub:'Tudo em <b style="color:#fff;font-weight:400">Chamados</b>.'},
+  duration:D,
+  marca:{host:'chamados'},   // logos: os do TCMRio, padrão do motor (brand/)
+  steps:STEPS, screens:SCREENS, rings:RINGS, chips:CHIPS, cursor:CURSOR, clicks:CLICKS,
+  veils:[[S2-.3,S2,S2+.4]],
+  success:{a:S3,out:[S3+1.5,S3+2.0],h:'Chamado aberto!',p:'A equipe de suporte recebe o pedido na hora.'},
+  narracao:N,   // a trilha fica leve sozinha (sem chimbal nem palmas) e abaixa sob a voz na mixagem
+});
+</script>
+</body>
+</html>

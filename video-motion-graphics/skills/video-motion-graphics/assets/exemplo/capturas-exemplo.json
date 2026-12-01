@@ -1,0 +1,21 @@
+{
+  "base": ".",
+  "pasta": "shots/exemplo",
+  "paginas": [
+    { "url": "app-exemplo.html",
+      "recortes": { "c0-lista": [0, 900] },
+      "medir": { "novo": "#novo", "linha": "tbody tr", "painel": ".painel" } },
+    { "url": "app-exemplo.html",
+      "acoes": ["document.body.className = 'form'"],
+      "recortes": { "c1-form": [0, 900] },
+      "medir": { "campo": "input, select, textarea", "salvar": "#salvar", "painel": ".painel" } },
+    { "url": "app-exemplo.html",
+      "acoes": ["document.body.className = 'form-preenchido'", "preencher()"],
+      "recortes": { "c2-preenchido": [0, 900] },
+      "medir": { "salvar": "#salvar" } },
+    { "url": "app-exemplo.html",
+      "acoes": ["document.body.className = 'lista-nova'"],
+      "recortes": { "c3-lista-nova": [0, 900] },
+      "medir": { "alerta": "#alerta", "nova": "#linha-nova" } }
+  ]
+}

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarefa [N]: [assunto curto]</title>
+<style>
+/* Cole aqui o <style> do card modelo, ou o estilo.css da skill inteiro, com as cores da marca ajustadas. */
+</style>
+</head>
+<body>
+<!-- Esqueleto do card. Cada bloco mostra a marcação de um componente; use os que a tarefa pede e apague os outros.
+     Textos entre colchetes são lugares a preencher a partir da especificação. -->
+
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <div class="crumb">[Projeto ou épico] · Tarefa [N] de [T] · [Onda, sprint ou fase]</div>
+      <h1>[Título da tarefa]</h1>
+      <p class="lead">[O objetivo em 2 a 4 frases, em linguagem de negócio, com o <b>resultado principal</b> em negrito.]</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Depende de</dt><dd>[Tarefa X (motivo)]</dd></div>
+      <div><dt>Destrava</dt><dd>[Tarefas que dependem desta, e por quê]</dd></div>
+      <div><dt>Tamanho</dt><dd>[Pequena, Média ou Grande]: [as frentes de trabalho]</dd></div>
+      <div><dt>Quem sente</dt><dd>[Perfil e tela afetados]</dd></div>
+      <div><dt>Dados para testar</dt><dd>[Ambiente e massa de dados]</dd></div>
+      <div><dt>Branch</dt><dd class="c">[nome-da-branch]</dd></div>
+      <div><dt>Referências</dt><dd>[Documento, seções · regras · decisões]</dd></div>
+    </dl>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Seções">
+  <div class="wrap">
+    <a href="#figura">[Fluxo]</a><a href="#resumo">Resumo</a><a href="#regra">[A regra]</a><a href="#construir">O que construir</a><a href="#testes">Testes</a><a href="#pronto">Pronto</a>
+  </div>
+</nav>
+
+<!-- Figura principal: primeira seção, sem .sec. Até duas figuras lado a lado. -->
+<section class="band" id="figura">
+  <div class="wrap">
+    <h2>[Título que diz a conclusão da figura]</h2>
+    <p class="sub">[Como ler a figura.] Em [coral: o nome da cor de destaque], o que esta tarefa acrescenta.</p>
+    <div class="grid2" style="align-items:start">
+      <figure class="fig">
+        <div class="sc">
+          <!-- SVG: viewBox sem largura fixa; w-big (rola abaixo de 760px) ou w-mid; cores só por classe. -->
+          <svg class="w-mid" viewBox="0 0 560 250" role="img" aria-label="[Descreva o que a figura mostra: passos, ramos e resultado.]">
+            <defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+            <rect class="box" x="20" y="20" width="240" height="44" rx="10"/><text x="140" y="47" text-anchor="middle" class="b">[Passo que já existe]</text>
+            <path class="ln" d="M140,64 L140,93" marker-end="url(#seta)"/>
+            <rect class="nv" x="20" y="96" width="240" height="50" rx="10"/><text x="140" y="126" text-anchor="middle" class="nvt">[Passo novo?]</text>
+            <path class="ln" d="M260,121 L317,121" marker-end="url(#seta)"/><text x="289" y="113" text-anchor="middle" class="mut">não</text>
+            <rect x="320" y="96" width="220" height="50" rx="10" style="fill:var(--no-bg);stroke:var(--no);stroke-width:1.5"/><text x="430" y="126" text-anchor="middle" class="mono" style="fill:var(--no);font-size:13px">[ErroDeRecusa]</text>
+            <path class="ln" d="M140,146 L140,177" marker-end="url(#seta)"/><text x="148" y="168" class="mut">sim</text>
+            <rect class="box" x="20" y="180" width="240" height="50" rx="10"/><text x="140" y="210" text-anchor="middle" class="b">[Resultado]</text>
+          </svg>
+        </div>
+        <figcaption>[Legenda: o detalhe que a figura não mostra, com <code>NomesDeCodigo</code>.]</figcaption>
+      </figure>
+      <div>
+        <!-- Mock: imita a tela real do sistema e fica sempre claro. is-new = entra; is-out = sai. -->
+        <div class="mock" aria-label="[Mock da tela X depois da tarefa]">
+          <div class="mock-bar"><b>[Sistema]</b><span>[Perfil · Menu]</span></div>
+          <div class="mock-body">
+            <p class="m-h">[Título da tela]</p>
+            <div class="m-panel">
+              <div class="m-top">
+                <div><span class="m-eye">[Rótulo]</span><span class="m-title">[Valor de exemplo]</span></div>
+                <div><span class="m-eye">Status</span><span class="m-badge b-warn">[Status]</span></div>
+              </div>
+              <div class="m-alert warn is-new">[Texto novo que a tarefa acrescenta na tela.]</div>
+              <div class="m-tools"><span class="m-btn">[Ação mantida]</span><span class="m-btn is-new">[Ação nova]</span><span class="m-btn is-out">[Ação que sai]</span></div>
+              <div class="m-foot"><span class="m-btn pr">[Confirmar]</span><span class="m-btn sc">Cancelar</span></div>
+            </div>
+            <p class="m-cap">[Variação da tela em outro caso.]</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="foot" style="margin-top:12px">Mocks são apoio visual, no estilo do sistema, com dados fictícios; não são fonte de verdade.</p>
+  </div>
+</section>
+
+<section class="band sec" id="resumo">
+  <div class="wrap">
+    <h2>Resumo</h2>
+    <div class="cards">
+      <div class="card"><h3>O que é</h3><p>[1 a 3 frases.]</p></div>
+      <div class="card"><h3>Por que</h3><p>[1 a 3 frases.]</p></div>
+      <div class="card"><h3>[A regra / O que não muda]</h3><p>[1 a 3 frases.]</p></div>
+      <div class="card"><h3>Ponto delicado</h3><p>[O principal risco.]</p></div>
+      <div class="card"><h3>Pronto quando</h3><p>[Os critérios de aceite numa frase.]</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Seção de regra: escolha o visual que a regra pede (quadros, tabela de casos, passos, fluxo). -->
+<section class="band sec" id="regra">
+  <div class="wrap">
+    <h2>[Título que afirma a regra]</h2>
+    <p class="sub">[Por que a regra importa, em uma ou duas frases.]</p>
+    <div class="grid2">
+      <div class="tbl">
+        <h3>[Contam] <span class="tag t-novo">[comparados]</span></h3>
+        <ul>
+          <li><span><b>[Item]:</b> [detalhe]</span><span>[como]</span></li>
+          <li><span><b>[Item]:</b> [detalhe]</span><span>[como]</span></li>
+        </ul>
+      </div>
+      <div class="tbl">
+        <h3>[Não contam] <span class="tag t-ok">[ignorados]</span></h3>
+        <ul>
+          <li><span>[Item]</span><span>[motivo]</span></li>
+        </ul>
+        <p class="note">[Consequência prática.]</p>
+      </div>
+    </div>
+    <div class="scroll" style="margin-top:22px">
+      <!-- Tabela com mais de duas colunas: class="stack" e data-l em cada td, para virar lista no celular. -->
+      <table class="stack">
+        <thead><tr><th>[Caso]</th><th>[Antes]</th><th>[Depois]</th></tr></thead>
+        <tbody>
+          <tr><td data-l="[Caso]">[Exemplo]</td><td data-l="[Antes]"><span class="tag t-no">[recusado]</span></td><td data-l="[Depois]"><span class="tag t-ok">[aceito]</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ol class="seq" style="margin-top:22px">
+      <li><b>[Passo que já existe]</b><span>[detalhe]</span></li>
+      <li class="is-new"><b>[Passo novo]</b><span>[detalhe]</span></li>
+    </ol>
+    <div class="flow" style="margin-top:22px" aria-label="[Descreva o fluxo]">
+      <div class="n">[Passo]<small>[detalhe]</small></div><span class="ar" aria-hidden="true">→</span>
+      <div class="n me">[Passo novo]<small>[detalhe]</small></div><span class="ar" aria-hidden="true">→</span>
+      <div class="n">[Passo]<small>[detalhe]</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="construir">
+  <div class="wrap">
+    <h2>O que construir, camada por camada</h2>
+    <p class="sub">Ordem sugerida: [ordem]. [Há / Não há] script de banco.</p>
+    <div class="grid2">
+      <div>
+        <h3>[Camada] · <code>[caminho/do/projeto]</code></h3>
+        <ul class="check">
+          <li><code>[Classe.Metodo]</code>: [o que faz]</li>
+        </ul>
+      </div>
+      <div>
+        <h3>[Camada] · <code>[caminho/do/projeto]</code></h3>
+        <ul class="check">
+          <li><code>[Arquivo]</code>: [o que muda]</li>
+        </ul>
+      </div>
+    </div>
+    <div class="warn" style="margin-top:22px">
+      <p><b>Não pode escapar</b></p>
+      <ul>
+        <li><b>[Ponto de atenção]:</b> [consequência se esquecer].</li>
+        <li><b>Conflitos:</b> [tarefas em paralelo que mexem nos mesmos arquivos].</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="testes">
+  <div class="wrap">
+    <h2>[Testes: o que cada suíte garante]</h2>
+    <div class="grid2">
+      <div>
+        <h3><code>[ArquivoDeTeste]</code> (novo)</h3>
+        <ul class="check">
+          <li><b>[Grupo]:</b> [cenário]; [cenário]; [cenário]</li>
+        </ul>
+      </div>
+      <div>
+        <h3><code>[ArquivoDeTeste]</code></h3>
+        <ul class="check">
+          <li>[Cenário → resultado esperado]</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="pronto">
+  <div class="wrap">
+    <h2>[Pronto é quando …]</h2>
+    <div class="grid2">
+      <div>
+        <h3>[Conferir em ambiente, com a conta X]</h3>
+        <ul class="check">
+          <li>[Ação → resultado esperado]</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Fora desta tarefa</h3>
+        <div class="scroll">
+          <table>
+            <tbody>
+              <tr><td>[O quê]</td><td>[Tarefa Y]</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="foot" style="margin-top:28px">Fonte: <code>[caminho da especificação]</code> [e os documentos citados]. Esta página é um apoio para a planning e para quem implementa: diagramas e mocks ilustram, e em caso de dúvida vale a especificação.</p>
+  </div>
+</section>
+
+</body>
+</html>
