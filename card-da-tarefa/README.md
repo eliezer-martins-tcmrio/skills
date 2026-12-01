@@ -87,10 +87,12 @@ Ao ser chamada, a skill:
 1. lê a especificação, o arquivo de parâmetros do projeto e os documentos de contexto;
 2. reproduz nos mocks as telas reais do sistema, a partir do código;
 3. gera o card na pasta de saída, com o nome da especificação sem a data (`tarefa-03-exportar-pedidos-em-csv.html`);
-4. confere o card contra a especificação e confere o visual em largura de computador e de celular, nos temas claro e escuro. Para isso, usa o navegador da ferramenta, se houver (como o do app desktop do Claude Code); sem ele, tira screenshots com o Chrome ou o Edge em modo headless. Quando não consegue ver o visual, avisa;
+4. confere o card contra a especificação e confere o visual em largura de computador e de celular no tema claro (o topo e as seções com figura) e o topo no tema escuro. Para isso, usa o navegador da ferramenta, se houver (como o do app desktop do Claude Code); sem ele, tira screenshots com o Chrome ou o Edge em modo headless. Quando não consegue ver o visual, avisa;
 5. informa a figura escolhida e os **pontos ambíguos ou contraditórios da especificação** que encontrou. Vale ler: costumam ser perguntas para a planning.
 
-Cada card leva alguns minutos para ser gerado. Nos testes, foram cerca de 10 minutos no Claude Code, com a conferência visual, e cerca de 4 no Copilot CLI, sem ela.
+Cada card leva alguns minutos para ser gerado. Nos testes, foram cerca de 10 minutos no Claude Code, com a conferência visual, e cerca de 4 no Copilot CLI, sem ela. Esses tempos são de antes da conferência enxuta descrita no item 4.
+
+Para gerar vários cards, peça todos de uma vez: depois do primeiro, a skill gera cada um num subagente (ou pede uma sessão nova por card), para o contexto de um card não encarecer os seguintes.
 
 ## Configuração por projeto
 

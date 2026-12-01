@@ -55,7 +55,7 @@ Grave o arquivo com esses valores na pasta acima da das especificações (ao lad
 
 1. A especificação, inteira. É a fonte de tudo o que o card afirma.
 2. O CONTEXTO, só para o que ele dá: posição da tarefa no conjunto, dependências, o que anda junto, o texto das regras citadas, exemplos de negócio.
-3. O estilo: o CARD MODELO, ou, sem ele, o `estilo.css` e o `esqueleto.html` desta skill (veja "Estilo"). Leia também 2 ou 3 cards de tarefas do mesmo tipo (tela, domínio, banco, rotina) para ver como resolveram a figura principal. Se a tarefa anda junto com outra que já tem card, leia esse card para manter os dois coerentes.
+3. O estilo: o CARD MODELO, ou, sem ele, o `estilo.css` e o `esqueleto.html` desta skill (veja "Estilo"). Se a SAÍDA já tem cards, leia também um card de tarefa do mesmo tipo (tela, domínio, banco, rotina), para ver como ele resolveu a figura principal; o estilo já vem do modelo, e cada card a mais lido pesa em todo o resto da sessão. Se a tarefa anda junto com outra que já tem card, leia esse card no lugar dele, para manter os dois coerentes.
 4. As instruções e o glossário do projeto, para usar os termos do domínio.
 5. Se a tarefa muda uma tela, a tela atual no código (view, componente, template) e o CSS do sistema, para o mock reproduzir a tela real (cabeçalho, rótulos, botões) e marcar só o que muda.
 
@@ -131,7 +131,11 @@ Do card modelo vêm o estilo e a marcação dos componentes; desta skill, a estr
 
 - Releia o card contra a especificação. Todo arquivo de "O que construir" e todo item de "Não inclui" aparecem. Todo critério de aceite está coberto em algum ponto do card (Pronto quando, regras, verificação). Nada contradiz o `.md`.
 - Todo `href="#…"` da navegação aponta para um id que existe.
-- Confira o visual em cerca de 1280 px e em 375 px, nos temas claro e escuro: a página não rola na horizontal (só as figuras e os blocos de código, no contêiner deles), o texto dos SVG fica legível e nada se sobrepõe.
+- Confira o visual: a página não rola na horizontal (só as figuras e os blocos de código, no contêiner deles), o texto dos SVG fica legível e nada se sobrepõe. Cada imagem examinada pesa em todo o resto da sessão, então confira só estes pontos:
+  - no tema claro, em cerca de 1280 px e em 375 px: o topo e cada seção que tem SVG ou mock;
+  - no tema escuro, só o topo em 375 px. As cores vêm todas de variáveis e os mocks ficam claros nos dois temas, então o topo basta para ver se o escuro está certo.
+
+  Se corrigir algo, fotografe de novo só a parte corrigida.
   - Com uma ferramenta de navegador, abra o HTML nela.
   - Sem ela, use o Chrome ou o Edge em modo headless. No Windows, o `msedge.exe` fica em `C:\Program Files (x86)\Microsoft\Edge\Application`; no macOS, o Chrome em `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`; no Linux, `google-chrome` ou `chromium`. O modo headless não abre janela com menos de cerca de 500 px (corta a página em vez de mostrar o layout de celular) nem rola até o id pedido no endereço. Por isso, ponha o card num iframe, numa página temporária fora da SAÍDA:
 
@@ -145,7 +149,7 @@ Do card modelo vêm o estilo e a marcação dos componentes; desta skill, a estr
     <navegador> --headless=new --hide-scrollbars --window-size=600,1600 --force-dark-mode --screenshot=<pasta temporária>/card-375-escuro.png file:///<página temporária>
     ```
 
-    Faça uma imagem por parte do card (sem o id, o topo) e examine cada uma.
+    Faça uma imagem por ponto da lista acima (sem o id, o topo) e examine cada uma.
   - Sem navegador, ou se você não consegue ver imagens, diga que essa conferência não foi feita.
 - Se conferiu o visual, mostre o screenshot do topo com a figura principal; se a ferramenta não exibe imagens, informe o caminho do PNG.
 - No fim, informe:
@@ -157,3 +161,5 @@ Do card modelo vêm o estilo e a marcação dos componentes; desta skill, a estr
 ## Vários cards
 
 Gere um por vez. Se o projeto ainda não tem card, faça o primeiro, mostre e só então siga com os outros: o estilo dele vale para todos.
+
+Depois do primeiro, gere cada card num contexto limpo: um subagente por card, se a ferramenta tiver. Sem subagentes, gere o card seguinte e, no fim, sugira à pessoa abrir uma sessão nova para cada um dos que faltam. Na mesma sessão, a especificação, os cards lidos e os screenshots de um card continuam no contexto e são reenviados a cada passo dos seguintes, o que encarece e atrasa os próximos cards sem melhorá-los. Ao delegar, passe ao subagente o caminho da especificação, os parâmetros já resolvidos e o card modelo; no fim, junte os relatórios de cada card.
