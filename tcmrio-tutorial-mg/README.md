@@ -190,6 +190,7 @@ A API completa do roteiro está em [`references/roteiro.md`](skills/tcmrio-tutor
 - **Fonte da verdade.** O vídeo afirma regras. Confira no roteiro de onde sai cada uma e peça para revisar quem é dono da regra.
 - **Revisão humana.** Use o [checklist de revisão](docs/checklist-de-revisao.md) antes de publicar.
 - **Acessibilidade.** Publique o vídeo narrado com a legenda `.vtt`. No vídeo só com trilha, ponha um resumo dos passos em texto na mesma página.
+- **Créditos de IA.** O que mais gasta crédito são as rodadas de correção. Veja como reduzi-las em [otimizar custos](docs/otimizar-custos.md).
 
 ## Problemas comuns
 
@@ -222,6 +223,7 @@ tcmrio-tutorial-mg/
 ├── docs/
 │   ├── prompts-de-exemplo.md         pedidos que funcionam bem
 │   ├── checklist-de-revisao.md       antes de aprovar e de publicar
+│   ├── otimizar-custos.md            como gastar menos crédito de IA
 │   ├── como-funciona.md              o motor por dentro
 │   └── prompt-sem-skill.md           a técnica descrita em texto, para usar sem a skill
 ├── .claude-plugin/                   manifesto de plugin e de marketplace
