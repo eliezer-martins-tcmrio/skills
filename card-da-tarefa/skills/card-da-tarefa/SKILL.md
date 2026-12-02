@@ -41,7 +41,7 @@ Sem esse arquivo, não pare para perguntar: deduza os valores, gere o card e só
 - CARD MODELO: vazio.
 - OBSERVAÇÕES: as regras de vocabulário e de escrita das instruções do projeto (`CLAUDE.md`, `AGENTS.md`, `.github/copilot-instructions.md`, glossário) e onde ficam as telas e o CSS do sistema.
 
-Grave o arquivo com esses valores na pasta acima da das especificações (ao lado do roadmap ou do plano, se houver). No fim, mostre o que gravou e pergunte se há OBSERVAÇÕES a acrescentar.
+Grave o arquivo com esses valores na pasta acima da das especificações (ao lado do roadmap ou do plano, se houver). Se já existe um `card-da-tarefa.config.md` em qualquer pasta entre a especificação e a raiz do repositório, use-o e não grave outro nem o sobrescreva. No fim, mostre o que gravou e pergunte se há OBSERVAÇÕES a acrescentar.
 
 "Card de maior número" é o de maior número de tarefa no nome do arquivo; sem número no nome, o modificado por último. A data do arquivo no disco não serve: cópias e checkouts a igualam.
 
