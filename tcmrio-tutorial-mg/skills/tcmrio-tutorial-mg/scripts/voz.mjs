@@ -82,7 +82,7 @@ const MOTORES = {
     if (!key || !reg) throw new Error('defina AZURE_SPEECH_KEY e AZURE_SPEECH_REGION');
     const ssml = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="pt-BR"><voice name="${VOZ}"><prosody rate="${VEL}">${xml(tx)}</prosody></voice></speak>`;
     const r = await fetch(`https://${reg}.tts.speech.microsoft.com/cognitiveservices/v1`, { method: 'POST', body: ssml,
-      headers: { 'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'application/ssml+xml', 'X-Microsoft-OutputFormat': 'riff-48khz-16bit-mono-pcm', 'User-Agent': 'video-motion-graphics' } });
+      headers: { 'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'application/ssml+xml', 'X-Microsoft-OutputFormat': 'riff-48khz-16bit-mono-pcm', 'User-Agent': 'tcmrio-tutorial-mg' } });
     if (!r.ok) throw new Error(`Azure respondeu ${r.status}: ${await r.text()}`);
     fs.writeFileSync(bruto + '.wav', Buffer.from(await r.arrayBuffer())); return bruto + '.wav';
   },

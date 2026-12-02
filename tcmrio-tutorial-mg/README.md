@@ -1,4 +1,4 @@
-# video-motion-graphics
+# tcmrio-tutorial-mg
 
 Skill para o **Claude Code e o GitHub Copilot (CLI e VS Code em modo agente)** que produz **vídeos tutoriais e explicativos em motion graphics** com a identidade visual do TCMRio: telas reais do sistema animadas com câmera, destaques, etiquetas e cursor, trilha original e efeitos sonoros gerados em código e, se você quiser, **narração com legenda**. O resultado é um MP4 1920×1080 pronto para publicar.
 
@@ -41,7 +41,7 @@ O instalador confere tudo isso no fim e diz o que falta. Para conferir de novo d
 
 ```powershell
 git clone <endereço deste repositório>
-cd video-motion-graphics
+cd tcmrio-tutorial-mg
 .\instalar.ps1
 ```
 
@@ -51,7 +51,7 @@ O padrão continua sendo o Claude Code. **Para o Copilot**, use `.\instalar.ps1 
 
 ```sh
 git clone <endereço deste repositório>
-cd video-motion-graphics
+cd tcmrio-tutorial-mg
 sh instalar.sh
 ```
 
@@ -81,14 +81,14 @@ No macOS/Linux: `sh instalar.sh --copilot --vincular` ou `sh instalar.sh --copil
 
 | Instalação | Claude Code | GitHub Copilot |
 | --- | --- | --- |
-| Pessoal | `~/.claude/skills/video-motion-graphics` | `~/.copilot/skills/video-motion-graphics` |
-| No projeto | `.claude/skills/video-motion-graphics` | `.github/skills/video-motion-graphics` |
+| Pessoal | `~/.claude/skills/tcmrio-tutorial-mg` | `~/.copilot/skills/tcmrio-tutorial-mg` |
+| No projeto | `.claude/skills/tcmrio-tutorial-mg` | `.github/skills/tcmrio-tutorial-mg` |
 
-No Copilot CLI, se `COPILOT_HOME` estiver definido, a instalação pessoal vai para `<COPILOT_HOME>/skills/video-motion-graphics`. O VS Code usa o caminho pessoal padrão; para compartilhar a instalação nesse caso, prefira a opção `-Projeto`/`--projeto`.
+No Copilot CLI, se `COPILOT_HOME` estiver definido, a instalação pessoal vai para `<COPILOT_HOME>/skills/tcmrio-tutorial-mg`. O VS Code usa o caminho pessoal padrão; para compartilhar a instalação nesse caso, prefira a opção `-Projeto`/`--projeto`.
 
 O Copilot CLI **não lê `~/.claude/skills`**. Se você já instalou para o Claude, rode novamente com `-Copilot`/`--copilot`; a instalação do Claude não é removida. A pasta inteira é necessária (scripts, fontes, logos e modelos): instalar apenas o `SKILL.md` não basta.
 
-Para verificar no CLI, rode `copilot skill list` e procure `video-motion-graphics`. Em uma sessão nova, invoque `/video-motion-graphics` ou faça o pedido em linguagem natural. No VS Code, abra o projeto e use o chat no modo agente; confira a skill na lista de comandos `/`. Se faltarem permissões para executar comandos ou abrir imagens, autorize a operação ou faça a revisão manual solicitada pelo agente.
+Para verificar no CLI, rode `copilot skill list` e procure `tcmrio-tutorial-mg`. Em uma sessão nova, invoque `/tcmrio-tutorial-mg` ou faça o pedido em linguagem natural. No VS Code, abra o projeto e use o chat no modo agente; confira a skill na lista de comandos `/`. Se faltarem permissões para executar comandos ou abrir imagens, autorize a operação ou faça a revisão manual solicitada pelo agente.
 
 ### Como plugin (alternativa)
 
@@ -97,20 +97,20 @@ O repositório também é um marketplace de plugins. O mesmo manifesto `.claude-
 **Claude Code:**
 
 ```text
-claude plugin marketplace add <organização>/video-motion-graphics
-claude plugin install video-motion-graphics@video-motion-graphics
+claude plugin marketplace add <organização>/tcmrio-tutorial-mg
+claude plugin install tcmrio-tutorial-mg@tcmrio-tutorial-mg
 ```
 
-Para atualizar: `claude plugin marketplace update video-motion-graphics`.
+Para atualizar: `claude plugin marketplace update tcmrio-tutorial-mg`.
 
 **Copilot CLI:**
 
 ```text
-copilot plugin marketplace add <organização>/video-motion-graphics
-copilot plugin install video-motion-graphics@video-motion-graphics
+copilot plugin marketplace add <organização>/tcmrio-tutorial-mg
+copilot plugin install tcmrio-tutorial-mg@tcmrio-tutorial-mg
 ```
 
-Abra uma sessão nova após instalar pelo terminal. No Copilot CLI, o comando do plugin pode ser abreviado para `/video-motion-graphics`, pois o plugin e a skill têm o mesmo nome.
+Abra uma sessão nova após instalar pelo terminal. No Copilot CLI, o comando do plugin pode ser abreviado para `/tcmrio-tutorial-mg`, pois o plugin e a skill têm o mesmo nome.
 
 Para cada agente, use o instalador ou o plugin, não os dois: evita duplicidade. Em repositório privado, a instalação do plugin usa as credenciais do `git` da máquina.
 
@@ -124,7 +124,7 @@ funcionalidade pela primeira vez. As regras estão em docs/regras-cursos.md. Cap
 homologação. Salve em docs/videos/cadastro-curso.mp4.
 ```
 
-Ou chame direto: `/video-motion-graphics vídeo de apresentação do novo portal`. Para pedidos maiores, preencha o [pedido de vídeo](modelos/pedido-de-video.md) e peça "faça o vídeo descrito em docs/videos/pedido-cursos.md". Mais exemplos, inclusive para alterar um vídeo que já existe, em [docs/prompts-de-exemplo.md](docs/prompts-de-exemplo.md).
+Ou chame direto: `/tcmrio-tutorial-mg vídeo de apresentação do novo portal`. Para pedidos maiores, preencha o [pedido de vídeo](modelos/pedido-de-video.md) e peça "faça o vídeo descrito em docs/videos/pedido-cursos.md". Mais exemplos, inclusive para alterar um vídeo que já existe, em [docs/prompts-de-exemplo.md](docs/prompts-de-exemplo.md).
 
 Ao ser chamada, a skill:
 
@@ -153,7 +153,7 @@ Quando a tela exige login, a skill **nunca recebe a sua senha**. Ela sobe um ser
 - **Logo da unidade:** peça "com o logo da minha unidade à direita" e indique o arquivo, em versão negativa (clara, para fundo escuro), SVG ou PNG com fundo transparente. O logo da CPGC está na skill como exemplo.
 - **Endereço na barra do navegador:** vem do roteiro (`marca.host`); diga qual mostrar.
 - **Voz e velocidade:** `VOZ_NOME` e `VOZ_VELOCIDADE` (por exemplo, `-5%`).
-- **Outra marca:** troque as cores em `:root` no [`motion.css`](skills/video-motion-graphics/assets/motion.css) e os logos em [`assets/brand/`](skills/video-motion-graphics/assets/brand/). O motor não tem cor fixa.
+- **Outra marca:** troque as cores em `:root` no [`motion.css`](skills/tcmrio-tutorial-mg/assets/motion.css) e os logos em [`assets/brand/`](skills/tcmrio-tutorial-mg/assets/brand/). O motor não tem cor fixa.
 
 A identidade segue o manual de marca do TCMRio (v2, dez/2022): o azul predomina, a areia é a cor secundária e o coral aparece só em detalhes. Títulos em Lato, texto em Merriweather.
 
@@ -170,9 +170,9 @@ O motor é independente da skill. Para gerar ou regerar um vídeo à mão:
 
 ```sh
 # numa pasta nova, com os arquivos da skill
-cp skills/video-motion-graphics/scripts/* skills/video-motion-graphics/assets/motion.css minha-pasta/
-cp -r skills/video-motion-graphics/assets/fonts skills/video-motion-graphics/assets/brand minha-pasta/
-cp skills/video-motion-graphics/assets/modelos/video.html minha-pasta/meu-video.html
+cp skills/tcmrio-tutorial-mg/scripts/* skills/tcmrio-tutorial-mg/assets/motion.css minha-pasta/
+cp -r skills/tcmrio-tutorial-mg/assets/fonts skills/tcmrio-tutorial-mg/assets/brand minha-pasta/
+cp skills/tcmrio-tutorial-mg/assets/modelos/video.html minha-pasta/meu-video.html
 cd minha-pasta
 node ambiente.mjs                     # confere o ambiente
 node capturar.mjs capturas.json       # captura as telas (modelo em assets/modelos/capturas.json)
@@ -181,7 +181,7 @@ node build.mjs meu-video              # gera saida/meu-video.mp4
 node conferir.mjs saida/meu-video.mp4
 ```
 
-A API completa do roteiro está em [`references/roteiro.md`](skills/video-motion-graphics/references/roteiro.md), e o funcionamento do motor em [docs/como-funciona.md](docs/como-funciona.md). Sem nenhuma instalação, há também um [prompt que descreve a técnica](docs/prompt-sem-skill.md) para recriá-la do zero em outra ferramenta.
+A API completa do roteiro está em [`references/roteiro.md`](skills/tcmrio-tutorial-mg/references/roteiro.md), e o funcionamento do motor em [docs/como-funciona.md](docs/como-funciona.md). Sem nenhuma instalação, há também um [prompt que descreve a técnica](docs/prompt-sem-skill.md) para recriá-la do zero em outra ferramenta.
 
 ## Cuidados
 
@@ -206,8 +206,8 @@ A API completa do roteiro está em [`references/roteiro.md`](skills/video-motion
 ## Estrutura do repositório
 
 ```text
-video-motion-graphics/
-├── skills/video-motion-graphics/     a skill
+tcmrio-tutorial-mg/
+├── skills/tcmrio-tutorial-mg/     a skill
 │   ├── SKILL.md                      as instruções
 │   ├── scripts/                      o motor e o pipeline (engine.js, build.mjs, render.mjs, synth.mjs, voz.mjs...)
 │   ├── assets/
@@ -231,13 +231,13 @@ video-motion-graphics/
 
 ## Contribuir
 
-As instruções da skill ficam em `skills/video-motion-graphics/SKILL.md` e o motor em `scripts/`. Depois de mudar algo, gere de novo os dois exemplos e compare com os anteriores:
+As instruções da skill ficam em `skills/tcmrio-tutorial-mg/SKILL.md` e o motor em `scripts/`. Depois de mudar algo, gere de novo os dois exemplos e compare com os anteriores:
 
 ```sh
 mkdir -p /tmp/exemplo && cd /tmp/exemplo
-cp <repo>/skills/video-motion-graphics/scripts/* <repo>/skills/video-motion-graphics/assets/motion.css .
-cp -r <repo>/skills/video-motion-graphics/assets/fonts <repo>/skills/video-motion-graphics/assets/brand .
-cp <repo>/skills/video-motion-graphics/assets/exemplo/* .
+cp <repo>/skills/tcmrio-tutorial-mg/scripts/* <repo>/skills/tcmrio-tutorial-mg/assets/motion.css .
+cp -r <repo>/skills/tcmrio-tutorial-mg/assets/fonts <repo>/skills/tcmrio-tutorial-mg/assets/brand .
+cp <repo>/skills/tcmrio-tutorial-mg/assets/exemplo/* .
 node capturar.mjs capturas-exemplo.json
 node build.mjs
 node conferir.mjs saida/exemplo.mp4 && node conferir.mjs saida/exemplo-narrado.mp4
@@ -249,6 +249,6 @@ Para alterações nos instaladores, rode `node --test tests/instalacao.test.mjs`
 
 ## Créditos
 
-- **Fontes:** Lato e Merriweather, sob a [SIL Open Font License 1.1](skills/video-motion-graphics/assets/fonts/OFL-Lato.txt).
+- **Fontes:** Lato e Merriweather, sob a [SIL Open Font License 1.1](skills/tcmrio-tutorial-mg/assets/fonts/OFL-Lato.txt).
 - **Logos:** do TCMRio e da CPGC, propriedade do Tribunal de Contas do Município do Rio de Janeiro. Use-os só em materiais do Tribunal, conforme o manual de marca.
 - **Trilha, efeitos e motor:** gerados em código neste repositório, sem material de terceiros.

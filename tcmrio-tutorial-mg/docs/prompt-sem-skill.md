@@ -2,7 +2,7 @@
 
 Este prompt descreve a técnica da skill em texto, para recriá-la do zero sem instalar nada: em outra ferramenta de IA, num ambiente em que a skill não pode ser instalada, ou para entender como o motor funciona. Ele não traz o código: o modelo escreve o motor a partir da descrição, então leva mais tempo e o resultado varia de uma vez para outra. Com a skill instalada, prefira a skill.
 
-Para usar, copie o texto entre as marcas de início e fim, preencha o **Briefing** e cole numa sessão nova, na raiz do projeto. A identidade visual já vem preenchida com a do TCMRio; os logos estão em [`skills/video-motion-graphics/assets/brand/`](../skills/video-motion-graphics/assets/brand/) e as fontes em [`assets/fonts/`](../skills/video-motion-graphics/assets/fonts/).
+Para usar, copie o texto entre as marcas de início e fim, preencha o **Briefing** e cole numa sessão nova, na raiz do projeto. A identidade visual já vem preenchida com a do TCMRio; os logos estão em [`skills/tcmrio-tutorial-mg/assets/brand/`](../skills/tcmrio-tutorial-mg/assets/brand/) e as fontes em [`assets/fonts/`](../skills/tcmrio-tutorial-mg/assets/fonts/).
 
 <!-- ==================== INÍCIO DO PROMPT ==================== -->
 

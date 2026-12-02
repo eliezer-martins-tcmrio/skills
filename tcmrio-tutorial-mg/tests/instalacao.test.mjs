@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
 const repo = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const nome = 'video-motion-graphics';
+const nome = 'tcmrio-tutorial-mg';
 const windows = process.platform === 'win32';
 const ps = windows ? 'powershell.exe' : 'pwsh';
 const sh = process.env.TEST_SH || (windows

@@ -1,6 +1,6 @@
 # Prompts de exemplo
 
-Pedidos que funcionam bem com a skill no Claude Code e no GitHub Copilot (CLI ou VS Code em modo agente). Não precisa citar a skill: o agente pode selecioná-la quando o pedido é um vídeo tutorial ou explicativo. Para chamá-la direto, comece com `/video-motion-graphics`. Como plugin, o nome completo é `/video-motion-graphics:video-motion-graphics`; no Copilot CLI, pode usar a forma curta `/video-motion-graphics`.
+Pedidos que funcionam bem com a skill no Claude Code e no GitHub Copilot (CLI ou VS Code em modo agente). Não precisa citar a skill: o agente pode selecioná-la quando o pedido é um vídeo tutorial ou explicativo. Para chamá-la direto, comece com `/tcmrio-tutorial-mg`. Como plugin, o nome completo é `/tcmrio-tutorial-mg:tcmrio-tutorial-mg`; no Copilot CLI, pode usar a forma curta `/tcmrio-tutorial-mg`.
 
 Em todos os casos, a skill mostra o roteiro e espera o seu ok antes de capturar telas ou renderizar.
 

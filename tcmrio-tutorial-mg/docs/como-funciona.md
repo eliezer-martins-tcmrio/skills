@@ -60,7 +60,7 @@ Para outra marca, troque as variáveis de `:root` no `motion.css` e os logos. O 
 
 ## Para mexer no motor
 
-1. Edite os arquivos em `skills/video-motion-graphics/`.
+1. Edite os arquivos em `skills/tcmrio-tutorial-mg/`.
 2. Gere de novo os dois exemplos (veja "Contribuir" no README) e compare os stills e o vídeo com os anteriores.
 3. Atualize `references/roteiro.md` se mudou alguma opção do `startVideo`.
 

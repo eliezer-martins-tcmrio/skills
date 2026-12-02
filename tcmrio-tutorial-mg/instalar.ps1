@@ -1,9 +1,9 @@
 ﻿<#
 .SYNOPSIS
-    Instala a skill video-motion-graphics para o Claude Code e o GitHub Copilot.
+    Instala a skill tcmrio-tutorial-mg para o Claude Code e o GitHub Copilot.
 
 .DESCRIPTION
-    Copia a pasta skills\video-motion-graphics para a pasta de skills do usuário:
+    Copia a pasta skills\tcmrio-tutorial-mg para a pasta de skills do usuário:
     ~/.claude/skills por padrão, ou ~/.copilot/skills com -Copilot.
     Se a skill já estiver instalada, a instalação anterior é substituída.
     No fim, confere o ambiente (Node, navegador, ffmpeg e voz) e diz o que falta.
@@ -46,7 +46,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$origem = Join-Path $PSScriptRoot 'skills\video-motion-graphics'
+$origem = Join-Path $PSScriptRoot 'skills\tcmrio-tutorial-mg'
 if (-not (Test-Path (Join-Path $origem 'SKILL.md'))) {
     throw "Não encontrei a skill em $origem. Rode o script a partir da pasta do repositório."
 }
@@ -65,7 +65,7 @@ elseif ($Copilot) {
 else {
     $base = Join-Path $HOME '.claude\skills'
 }
-$destino = Join-Path $base 'video-motion-graphics'
+$destino = Join-Path $base 'tcmrio-tutorial-mg'
 
 New-Item -ItemType Directory -Force -Path $base | Out-Null
 
@@ -127,7 +127,7 @@ Write-Host ''
 $agente = if ($Copilot) { 'GitHub Copilot (CLI ou chat no modo agente do VS Code)' } else { 'Claude Code' }
 Write-Host "Abra uma nova sessão do $agente e peça, por exemplo:"
 Write-Host '  "faça um vídeo tutorial de como emitir a certidão no sistema X, com narração"'
-Write-Host '  /video-motion-graphics vídeo curto de apresentação do novo portal'
+Write-Host '  /tcmrio-tutorial-mg vídeo curto de apresentação do novo portal'
 if ($Copilot) {
     Write-Host 'No Copilot CLI, confira a instalação com: copilot skill list'
 }

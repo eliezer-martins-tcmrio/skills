@@ -1,5 +1,5 @@
 ---
-name: video-motion-graphics
+name: tcmrio-tutorial-mg
 description: Cria vídeos tutoriais e explicativos em motion graphics (MP4 1920×1080) com trilha original sintetizada em código, efeitos sonoros na batida e narração opcional com legenda, a partir de telas reais de um sistema e de cenas desenhadas. Traz um motor pronto (HTML renderizado quadro a quadro no Chromium headless e montado com ffmpeg), sem Remotion, After Effects nem bancos de áudio. Use sempre que pedirem um vídeo tutorial, um vídeo de treinamento ou onboarding, um vídeo que explique uma funcionalidade, um fluxo ou uma regra de um sistema, um vídeo de apresentação de produto ou de portal, ou motion graphics com áudio, mesmo sem a palavra "motion graphics", e também para alterar ou regerar vídeos feitos com este motor. Não serve para editar, cortar ou legendar vídeos já gravados.
 ---
 

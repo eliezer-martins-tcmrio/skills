@@ -1,7 +1,7 @@
 #!/bin/sh
-# Instala a skill video-motion-graphics para o Claude Code e o GitHub Copilot.
+# Instala a skill tcmrio-tutorial-mg para o Claude Code e o GitHub Copilot.
 #
-# Copia skills/video-motion-graphics para ~/.claude/skills por padrão, ou para
+# Copia skills/tcmrio-tutorial-mg para ~/.claude/skills por padrão, ou para
 # ~/.copilot/skills com --copilot (respeita COPILOT_HOME no CLI). Se já instalada,
 # substitui a instalação anterior. No fim, confere o ambiente e diz o que falta.
 #
@@ -35,7 +35,7 @@ while [ $# -gt 0 ]; do
     shift
 done
 
-origem="$(cd "$(dirname "$0")" && pwd)/skills/video-motion-graphics"
+origem="$(cd "$(dirname "$0")" && pwd)/skills/tcmrio-tutorial-mg"
 [ -f "$origem/SKILL.md" ] || { echo "Não encontrei a skill em $origem." >&2; exit 1; }
 
 pasta_skills=".claude/skills"
@@ -53,7 +53,7 @@ elif [ "$copilot" -eq 1 ]; then
 else
     base="$HOME/.claude/skills"
 fi
-destino="$base/video-motion-graphics"
+destino="$base/tcmrio-tutorial-mg"
 
 mkdir -p "$base"
 
@@ -89,7 +89,7 @@ echo 'narração com "python3 -m pip install --user edge-tts".'
 echo
 echo "Abra uma nova sessão do $agente e peça, por exemplo:"
 echo '  "faça um vídeo tutorial de como emitir a certidão no sistema X, com narração"'
-echo '  /video-motion-graphics vídeo curto de apresentação do novo portal'
+echo '  /tcmrio-tutorial-mg vídeo curto de apresentação do novo portal'
 if [ "$copilot" -eq 1 ]; then
     echo 'No Copilot CLI, confira a instalação com: copilot skill list'
 fi

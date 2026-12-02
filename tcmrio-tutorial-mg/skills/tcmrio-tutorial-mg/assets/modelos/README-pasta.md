@@ -1,6 +1,6 @@
 # Vídeos tutoriais de NOME DO SISTEMA
 
-Vídeos em motion graphics (MP4 1920×1080, 30 fps) com trilha original e efeitos sonoros gerados em código e, nos narrados, voz neural com legenda. Feitos com a skill `video-motion-graphics`. Cada vídeo é uma página HTML com um roteiro declarativo, renderizada quadro a quadro no Chromium headless e montada com o ffmpeg. Por isso, qualquer vídeo pode ser regerado.
+Vídeos em motion graphics (MP4 1920×1080, 30 fps) com trilha original e efeitos sonoros gerados em código e, nos narrados, voz neural com legenda. Feitos com a skill `tcmrio-tutorial-mg`. Cada vídeo é uma página HTML com um roteiro declarativo, renderizada quadro a quadro no Chromium headless e montada com o ffmpeg. Por isso, qualquer vídeo pode ser regerado.
 
 ## Vídeos
 

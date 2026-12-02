@@ -11,7 +11,7 @@ A [`previa.gif`](previa.gif) mostra os primeiros segundos do vídeo só com tril
 
 ## De onde saem
 
-Os arquivos que geram os vídeos estão na skill, em [`skills/video-motion-graphics/assets/exemplo/`](../skills/video-motion-graphics/assets/exemplo/):
+Os arquivos que geram os vídeos estão na skill, em [`skills/tcmrio-tutorial-mg/assets/exemplo/`](../skills/tcmrio-tutorial-mg/assets/exemplo/):
 
 | Arquivo | Conteúdo |
 | --- | --- |
