@@ -1,4 +1,4 @@
-# Parâmetros do card-da-tarefa
+# Parâmetros do tcmrio-card-tarefa
 
 Exemplo preenchido, para o projeto fictício desta pasta. Os caminhos são relativos à raiz do repositório.
 

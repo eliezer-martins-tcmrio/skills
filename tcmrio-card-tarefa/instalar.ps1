@@ -1,9 +1,9 @@
 ﻿<#
 .SYNOPSIS
-    Instala a skill card-da-tarefa para o Claude Code e o GitHub Copilot (CLI e VS Code).
+    Instala a skill tcmrio-card-tarefa para o Claude Code e o GitHub Copilot (CLI e VS Code).
 
 .DESCRIPTION
-    Copia a pasta skills\card-da-tarefa para as duas pastas de skills do usuário:
+    Copia a pasta skills\tcmrio-card-tarefa para as duas pastas de skills do usuário:
       %USERPROFILE%\.agents\skills   lida pelo Copilot CLI e pelo Copilot do VS Code
       %USERPROFILE%\.claude\skills   lida pelo Claude Code e pelo Copilot do VS Code
     O Claude Code e o Copilot CLI não têm uma pasta pessoal em comum, por isso são duas.
@@ -33,7 +33,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$origem = Join-Path $PSScriptRoot 'skills\card-da-tarefa'
+$origem = Join-Path $PSScriptRoot 'skills\tcmrio-card-tarefa'
 if (-not (Test-Path (Join-Path $origem 'SKILL.md'))) {
     throw "Não encontrei a skill em $origem. Rode o script a partir da pasta do repositório."
 }
@@ -53,14 +53,14 @@ else {
 
 # Apagar um destino que contém este repositório apagaria o próprio repositório.
 foreach ($base in $bases) {
-    $destino = Join-Path $base 'card-da-tarefa'
+    $destino = Join-Path $base 'tcmrio-card-tarefa'
     if ($origem.StartsWith($destino + '\', [System.StringComparison]::OrdinalIgnoreCase)) {
         throw "Este repositório está dentro de $destino. Clone-o em outra pasta e rode o script de lá."
     }
 }
 
 foreach ($base in $bases) {
-    $destino = Join-Path $base 'card-da-tarefa'
+    $destino = Join-Path $base 'tcmrio-card-tarefa'
     New-Item -ItemType Directory -Force -Path $base | Out-Null
 
     # Get-Item, e não Test-Path, para achar também a junção que aponta para uma pasta que não existe mais.
@@ -95,5 +95,5 @@ else {
 }
 Write-Host ''
 Write-Host 'Abra uma sessão nova (num Copilot CLI já aberto, basta /skills reload) e peça, por exemplo:'
-Write-Host '  /card-da-tarefa docs/tarefas/2026-01-15-tarefa-03-exportar-pedidos-em-csv.md                (Claude Code)'
-Write-Host '  Use a skill /card-da-tarefa para gerar o card de docs/tarefas/2026-01-15-tarefa-03-...md    (Copilot)'
+Write-Host '  /tcmrio-card-tarefa docs/tarefas/2026-01-15-tarefa-03-exportar-pedidos-em-csv.md                (Claude Code)'
+Write-Host '  Use a skill /tcmrio-card-tarefa para gerar o card de docs/tarefas/2026-01-15-tarefa-03-...md    (Copilot)'

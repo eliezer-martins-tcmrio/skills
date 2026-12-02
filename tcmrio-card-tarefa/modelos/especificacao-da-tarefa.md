@@ -1,7 +1,7 @@
 # Tarefa N: <título curto, no infinitivo ou como resultado>
 
 <!--
-Modelo de especificação de tarefa. A skill card-da-tarefa funciona com qualquer
+Modelo de especificação de tarefa. A skill tcmrio-card-tarefa funciona com qualquer
 especificação em Markdown, mas o card sai mais completo quando as seções abaixo
 existem: cada uma alimenta uma parte do card (indicada em cada comentário).
 

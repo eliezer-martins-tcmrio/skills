@@ -1,4 +1,4 @@
-# card-da-tarefa
+# tcmrio-card-tarefa
 
 Skill para o **Claude Code** e o **GitHub Copilot** (CLI e VS Code) que transforma a especificação de uma tarefa, em Markdown, num **card HTML de uma página**: um guia rápido e visual para anexar ao item do quadro (Planner, Jira, Azure Boards) e consultar na planning e no scrum poker.
 
@@ -37,7 +37,7 @@ O Claude Code e o Copilot CLI procuram as skills pessoais em pastas diferentes. 
 
 ```powershell
 git clone <endereço deste repositório>
-cd card-da-tarefa
+cd tcmrio-card-tarefa
 .\instalar.ps1
 ```
 
@@ -47,7 +47,7 @@ Se o PowerShell bloquear o script, rode `powershell -ExecutionPolicy Bypass -Fil
 
 ```sh
 git clone <endereço deste repositório>
-cd card-da-tarefa
+cd tcmrio-card-tarefa
 sh instalar.sh
 ```
 
@@ -67,7 +67,7 @@ Depois, abra uma sessão nova. Num Copilot CLI que já estava aberto, basta `/sk
 No **Claude Code**:
 
 ```text
-/card-da-tarefa docs/tarefas/2026-01-15-tarefa-03-exportar-pedidos-em-csv.md
+/tcmrio-card-tarefa docs/tarefas/2026-01-15-tarefa-03-exportar-pedidos-em-csv.md
 ```
 
 Também funciona sem a barra, em linguagem natural: "gera o card da tarefa 3 para a planning". Com vários caminhos, a skill gera um card por especificação.
@@ -75,7 +75,7 @@ Também funciona sem a barra, em linguagem natural: "gera o card da tarefa 3 par
 No **Copilot CLI**, cite a skill com a barra no meio do pedido:
 
 ```text
-Use a skill /card-da-tarefa para gerar o card de docs/tarefas/2026-01-15-tarefa-03-exportar-pedidos-em-csv.md
+Use a skill /tcmrio-card-tarefa para gerar o card de docs/tarefas/2026-01-15-tarefa-03-exportar-pedidos-em-csv.md
 ```
 
 Pedir em linguagem natural também funciona, porque o Copilot escolhe a skill pela descrição. Ele pede permissão para gravar o card e para rodar comandos: criar a pasta dos cards, se ela não existir (a ferramenta de gravar arquivos do Copilot não cria pastas), e tirar os screenshots da conferência visual. Sem permissão para comandos, numa pasta de cards que não existe, ele não grava o card.
@@ -96,10 +96,10 @@ Para gerar vários cards, peça todos de uma vez: depois do primeiro, a skill ge
 
 ## Configuração por projeto
 
-Os parâmetros de cada projeto ficam num arquivo `card-da-tarefa.config.md` dentro do próprio projeto, na pasta das especificações ou numa pasta acima dela. A skill usa o mais próximo da especificação, então dá para ter um arquivo por épico.
+Os parâmetros de cada projeto ficam num arquivo `tcmrio-card-tarefa.config.md` dentro do próprio projeto, na pasta das especificações ou numa pasta acima dela. A skill usa o mais próximo da especificação, então dá para ter um arquivo por épico.
 
 ```markdown
-# Parâmetros do card-da-tarefa
+# Parâmetros do tcmrio-card-tarefa
 
 - SAÍDA: docs/tarefas/cards
 - CONTEXTO: docs/roadmap.md (fase e dependências de cada tarefa). docs/plano.md (só as seções citadas).
@@ -114,7 +114,7 @@ Os parâmetros de cada projeto ficam num arquivo `card-da-tarefa.config.md` dent
 | CARD MODELO | Card para copiar o estilo | O card de maior número da SAÍDA |
 | OBSERVAÇÕES | Regras do projeto: termos, o que não citar, formato do topo e dos fatos, onde estão as telas | O que der para deduzir das instruções do projeto |
 
-O arquivo é opcional. Sem ele, a skill deduz os valores, gera o card e grava o arquivo com o que deduziu, para você revisar. O modelo comentado está em [`modelos/card-da-tarefa.config.md`](modelos/card-da-tarefa.config.md), e um exemplo preenchido em [`exemplo/card-da-tarefa.config.md`](exemplo/card-da-tarefa.config.md).
+O arquivo é opcional. Sem ele, a skill deduz os valores, gera o card e grava o arquivo com o que deduziu, para você revisar. O modelo comentado está em [`modelos/tcmrio-card-tarefa.config.md`](modelos/tcmrio-card-tarefa.config.md), e um exemplo preenchido em [`exemplo/tcmrio-card-tarefa.config.md`](exemplo/tcmrio-card-tarefa.config.md).
 
 ## Como escrever a especificação
 
@@ -139,7 +139,7 @@ O modelo [`modelos/especificacao-da-tarefa.md`](modelos/especificacao-da-tarefa.
 
 - O **primeiro card** de um projeto define o estilo. A skill procura a cor da marca no CSS do sistema; se não achar, informe a cor nas OBSERVAÇÕES. Os cards seguintes copiam o `<style>` do anterior, então ficam todos iguais.
 - Para mudar o visual de um projeto, edite o `<style>` do card de maior número (ou aponte outro em CARD MODELO): os próximos seguem o novo estilo.
-- O estilo base fica em [`skills/card-da-tarefa/estilo.css`](skills/card-da-tarefa/estilo.css), e a marcação de cada parte, em [`skills/card-da-tarefa/esqueleto.html`](skills/card-da-tarefa/esqueleto.html).
+- O estilo base fica em [`skills/tcmrio-card-tarefa/estilo.css`](skills/tcmrio-card-tarefa/estilo.css), e a marcação de cada parte, em [`skills/tcmrio-card-tarefa/esqueleto.html`](skills/tcmrio-card-tarefa/esqueleto.html).
 
 ## Limites
 
@@ -150,16 +150,16 @@ O modelo [`modelos/especificacao-da-tarefa.md`](modelos/especificacao-da-tarefa.
 ## Estrutura do repositório
 
 ```text
-card-da-tarefa/
-├── skills/card-da-tarefa/            a skill
+tcmrio-card-tarefa/
+├── skills/tcmrio-card-tarefa/            a skill
 │   ├── SKILL.md                      as instruções
 │   ├── estilo.css                    o estilo base dos cards
 │   └── esqueleto.html                a marcação de cada parte do card
 ├── modelos/
-│   ├── card-da-tarefa.config.md      modelo comentado dos parâmetros
+│   ├── tcmrio-card-tarefa.config.md      modelo comentado dos parâmetros
 │   └── especificacao-da-tarefa.md    modelo de especificação
 ├── exemplo/                          projeto fictício
-│   ├── card-da-tarefa.config.md
+│   ├── tcmrio-card-tarefa.config.md
 │   └── tarefas/
 │       ├── 2026-01-15-tarefa-03-exportar-pedidos-em-csv.md
 │       └── cards/tarefa-03-exportar-pedidos-em-csv.html
@@ -169,10 +169,10 @@ card-da-tarefa/
 
 ## Contribuir
 
-As instruções ficam em `skills/card-da-tarefa/SKILL.md`. Depois de mudar algo, gere de novo o card do exemplo e compare com o anterior:
+As instruções ficam em `skills/tcmrio-card-tarefa/SKILL.md`. Depois de mudar algo, gere de novo o card do exemplo e compare com o anterior:
 
 ```text
-/card-da-tarefa exemplo/tarefas/2026-01-15-tarefa-03-exportar-pedidos-em-csv.md
+/tcmrio-card-tarefa exemplo/tarefas/2026-01-15-tarefa-03-exportar-pedidos-em-csv.md
 ```
 
 Mantenha o `SKILL.md` curto (menos de 500 linhas) e explique o porquê das regras: a skill funciona melhor quando o modelo entende o motivo de cada instrução.

@@ -1,7 +1,7 @@
-# Parâmetros do card-da-tarefa
+# Parâmetros do tcmrio-card-tarefa
 
 <!--
-Modelo do arquivo de parâmetros da skill card-da-tarefa.
+Modelo do arquivo de parâmetros da skill tcmrio-card-tarefa.
 
 Onde colocar: na pasta das especificações das tarefas ou numa pasta acima dela,
 dentro do repositório do projeto. A skill usa o arquivo mais próximo da

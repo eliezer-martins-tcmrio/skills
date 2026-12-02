@@ -1,6 +1,6 @@
 # Tarefa 3: Exportar pedidos em CSV
 
-<!-- Especificação fictícia, de um backoffice de loja inventado, para demonstrar a skill card-da-tarefa. -->
+<!-- Especificação fictícia, de um backoffice de loja inventado, para demonstrar a skill tcmrio-card-tarefa. -->
 
 - **Épico**: Relatórios do backoffice, tarefa 3 de 8, sprint 12
 - **Regras**: RN-11 a RN-14

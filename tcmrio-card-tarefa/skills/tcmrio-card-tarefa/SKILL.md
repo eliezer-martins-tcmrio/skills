@@ -1,5 +1,5 @@
 ---
-name: card-da-tarefa
+name: tcmrio-card-tarefa
 description: Gera o card HTML de uma tarefa, uma página visual feita a partir da especificação .md dela, para anexar ao item do quadro (Planner, Jira, Azure Boards) e consultar na planning e no scrum poker. Use sempre que pedirem o card, a ficha, o resumo visual ou o guia rápido de uma tarefa ou de várias, ou para transformar especificações de tarefas em HTML para a planning, mesmo sem a palavra "card". Não escreve a especificação nem cria o item no quadro.
 argument-hint: <caminho do .md da tarefa> [mais caminhos]
 ---
@@ -24,10 +24,10 @@ Ficam na mesma pasta deste `SKILL.md`:
 ## Parâmetros
 
 - **ESPECIFICAÇÃO**: o `.md` da tarefa, dos argumentos ou do pedido. Se o usuário disser só "a tarefa 5", procure o arquivo; havendo mais de um candidato, pergunte. Vários caminhos geram vários cards.
-- Os demais vêm do arquivo `card-da-tarefa.config.md` mais próximo: o da pasta da especificação ou o de uma pasta acima dela, até a raiz do repositório. Formato:
+- Os demais vêm do arquivo `tcmrio-card-tarefa.config.md` mais próximo: o da pasta da especificação ou o de uma pasta acima dela, até a raiz do repositório. Vale também o nome antigo, `card-da-tarefa.config.md`. Formato:
 
   ```markdown
-  # Parâmetros do card-da-tarefa
+  # Parâmetros do tcmrio-card-tarefa
 
   - SAÍDA: <pasta dos cards>
   - CONTEXTO: <documentos do quadro geral (roadmap, plano, requisitos, glossário) e o que tirar de cada um>
@@ -41,7 +41,7 @@ Sem esse arquivo, não pare para perguntar: deduza os valores, gere o card e só
 - CARD MODELO: vazio.
 - OBSERVAÇÕES: as regras de vocabulário e de escrita das instruções do projeto (`CLAUDE.md`, `AGENTS.md`, `.github/copilot-instructions.md`, glossário) e onde ficam as telas e o CSS do sistema.
 
-Grave o arquivo com esses valores na pasta acima da das especificações (ao lado do roadmap ou do plano, se houver). Se já existe um `card-da-tarefa.config.md` em qualquer pasta entre a especificação e a raiz do repositório, use-o e não grave outro nem o sobrescreva. No fim, mostre o que gravou e pergunte se há OBSERVAÇÕES a acrescentar.
+Grave o arquivo com esses valores na pasta acima da das especificações (ao lado do roadmap ou do plano, se houver). Se já existe um `tcmrio-card-tarefa.config.md` (ou `card-da-tarefa.config.md`) em qualquer pasta entre a especificação e a raiz do repositório, use-o e não grave outro nem o sobrescreva. No fim, mostre o que gravou e pergunte se há OBSERVAÇÕES a acrescentar.
 
 "Card de maior número" é o de maior número de tarefa no nome do arquivo; sem número no nome, o modificado por último. A data do arquivo no disco não serve: cópias e checkouts a igualam.
 

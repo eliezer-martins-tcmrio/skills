@@ -1,7 +1,7 @@
 #!/bin/sh
-# Instala a skill card-da-tarefa para o Claude Code e o GitHub Copilot (CLI e VS Code).
+# Instala a skill tcmrio-card-tarefa para o Claude Code e o GitHub Copilot (CLI e VS Code).
 #
-# Copia skills/card-da-tarefa para as duas pastas de skills do usuário:
+# Copia skills/tcmrio-card-tarefa para as duas pastas de skills do usuário:
 #   ~/.agents/skills   lida pelo Copilot CLI e pelo Copilot do VS Code
 #   ~/.claude/skills   lida pelo Claude Code e pelo Copilot do VS Code
 # Se a skill já estiver instalada, a instalação anterior é substituída.
@@ -33,7 +33,7 @@ while [ $# -gt 0 ]; do
     shift
 done
 
-origem="$(cd "$(dirname "$0")" && pwd)/skills/card-da-tarefa"
+origem="$(cd "$(dirname "$0")" && pwd)/skills/tcmrio-card-tarefa"
 [ -f "$origem/SKILL.md" ] || { echo "Não encontrei a skill em $origem." >&2; exit 1; }
 
 if [ -n "$projeto" ]; then
@@ -48,7 +48,7 @@ fi
 # Compara os caminhos resolvidos (pwd -P): o mesmo lugar pode ter dois nomes.
 origem_real="$(cd "$origem" && pwd -P)"
 echo "$bases" | while IFS= read -r base; do
-    destino="$base/card-da-tarefa"
+    destino="$base/tcmrio-card-tarefa"
     if [ -d "$destino" ] && [ ! -L "$destino" ]; then
         case "$origem_real/" in
             "$(cd "$destino" && pwd -P)"/*)
@@ -60,7 +60,7 @@ echo "$bases" | while IFS= read -r base; do
 done || exit 1
 
 echo "$bases" | while IFS= read -r base; do
-    destino="$base/card-da-tarefa"
+    destino="$base/tcmrio-card-tarefa"
     mkdir -p "$base"
 
     if [ -L "$destino" ]; then
@@ -88,5 +88,5 @@ else
 fi
 echo
 echo 'Abra uma sessão nova (num Copilot CLI já aberto, basta /skills reload) e peça, por exemplo:'
-echo '  /card-da-tarefa docs/tarefas/2026-01-15-tarefa-03-exportar-pedidos-em-csv.md                (Claude Code)'
-echo '  Use a skill /card-da-tarefa para gerar o card de docs/tarefas/2026-01-15-tarefa-03-...md    (Copilot)'
+echo '  /tcmrio-card-tarefa docs/tarefas/2026-01-15-tarefa-03-exportar-pedidos-em-csv.md                (Claude Code)'
+echo '  Use a skill /tcmrio-card-tarefa para gerar o card de docs/tarefas/2026-01-15-tarefa-03-...md    (Copilot)'
