@@ -1,0 +1,14 @@
+{
+  "provider": "local",
+  "project": "sample/repo",
+  "change_id": 1,
+  "language": "pt-BR",
+  "round": 1,
+  "carryover": {
+    "blocker": 0,
+    "should-fix": 0
+  },
+  "verdict": "APPROVE",
+  "summary": "## TL;DR\nAPPROVE: nenhuma falha confirmada.\n\n## Findings\nNenhum.\n\n## Promote to lint rule\nnone\n\n## Research log\nno external surfaces touched\n\n## Checks run\nSmoke test\n\n## Skipped files\nnone",
+  "findings": []
+}
