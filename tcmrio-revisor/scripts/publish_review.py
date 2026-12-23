@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Preview by default. Publication requires --publish plus interactive PUBLISH confirmation."""
-import argparse, json, os, subprocess, sys, urllib.parse, urllib.request, urllib.error
+"""Preview by default. Pass --publish only after the user confirms in the conversation."""
+import argparse, json, os, re, subprocess, sys, urllib.parse
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -29,24 +29,24 @@ def write_preview(data, source):
     return target
 
 def gitlab_api(data, method, path, payload=None):
-    token = os.getenv("GITLAB_TOKEN")
-    if not token: raise RuntimeError("GITLAB_TOKEN não configurado.")
-    host = data.get("host") or os.getenv("GITLAB_HOST")
+    host = (data.get("host") or os.getenv("GITLAB_HOST") or "").removeprefix("https://").rstrip("/")
     if not host: raise RuntimeError("Host GitLab ausente.")
-    base = host if host.startswith("https://") else "https://" + host
-    if urllib.parse.urlparse(base).hostname != host.replace("https://","").replace("http://","").split("/")[0]:
-        raise RuntimeError("Host GitLab inválido.")
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.-]*(:\d+)?", host): raise RuntimeError("Host GitLab inválido.")
     project = urllib.parse.quote(data["project"], safe="")
-    url = f"{base.rstrip('/')}/api/v4/projects/{project}/{path.lstrip('/')}"
-    body = json.dumps(payload).encode() if payload is not None else None
-    req = urllib.request.Request(url, data=body, method=method,
-        headers={"PRIVATE-TOKEN":token,"Content-Type":"application/json"})
+    cmd = ["glab","api",f"projects/{project}/{path.lstrip('/')}","--hostname",host,"--method",method]
+    if payload is not None: cmd += ["--header","Content-Type: application/json","--input","-"]
+    # GLAB_DEBUG_HTTP imprime os headers, inclusive o token, em stderr.
+    env = {k:v for k,v in os.environ.items() if k != "GLAB_DEBUG_HTTP"}
     try:
-        with urllib.request.urlopen(req, timeout=30) as response:
-            raw = response.read().decode()
-            return json.loads(raw) if raw else {}
-    except urllib.error.HTTPError as exc:
-        raise RuntimeError(f"GitLab API HTTP {exc.code}: {exc.read().decode(errors='replace')[:1000]}")
+        p = subprocess.run(cmd, input=json.dumps(payload) if payload is not None else "", env=env, timeout=60, **TEXT)
+    except FileNotFoundError:
+        raise RuntimeError("glab não encontrado; instale o GitLab CLI.")
+    except subprocess.TimeoutExpired:
+        raise RuntimeError("glab não respondeu em 60s; confira no MR se o item foi criado antes de repetir.")
+    if p.returncode:
+        detail = "\n".join(x.strip() for x in (p.stderr, p.stdout) if x.strip())
+        raise RuntimeError(f"glab api falhou ({method} {path}): {detail[:1000]}")
+    return json.loads(p.stdout) if p.stdout.strip() else {}
 
 def publish_github(data):
     if not data.get("project") or not data.get("change_id"): raise RuntimeError("Metadados GitHub incompletos.")
@@ -108,7 +108,7 @@ def main():
         stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser()
     ap.add_argument("findings", nargs="?", default="findings.json")
-    ap.add_argument("--publish", action="store_true", help="solicita publicação; ainda exige confirmação interativa")
+    ap.add_argument("--publish", action="store_true", help="publica no destino remoto; use somente após o usuário confirmar na conversa")
     args = ap.parse_args()
     data = json.loads(Path(args.findings).read_text(encoding="utf-8"))
     run_gate(args.findings)
@@ -116,14 +116,10 @@ def main():
     if not args.publish:
         print("Modo preview: nenhuma chamada de escrita foi realizada.")
         return
-    if not sys.stdin.isatty():
-        raise RuntimeError("Publicação recusada: confirmação interativa indisponível.")
-    print("\nATENÇÃO: esta ação publicará comentários no destino remoto.")
+    print("\nPublicando comentários no destino remoto.")
     print(f"Plataforma: {data['provider']} | Destino: {data.get('change_url')}")
     print(f"Veredito técnico: {data['verdict']} | Comentários inline: {sum(1 for f in data['findings'] if f.get('line') and f.get('severity') != 'pre-existing')}")
     print("A publicação não aprova, rejeita nem faz merge.")
-    if input("Digite PUBLISH para autorizar esta publicação: ").strip() != "PUBLISH":
-        print("Cancelado. Nada foi publicado."); return
     if data["provider"] == "github": publish_github(data)
     elif data["provider"] == "gitlab": publish_gitlab(data)
     else: raise RuntimeError("Provider não publicável.")

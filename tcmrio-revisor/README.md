@@ -9,14 +9,14 @@ Skill independente de revisão de código, adaptada da metodologia The Judge do 
 - `scripts/collect_context.py`: coleta contexto/diff via `gh` ou `glab`.
 - `scripts/scan_bypasses.py`: identifica candidatos a bypass no diff.
 - `scripts/review_gate.py`: valida deterministicamente `findings.json`.
-- `scripts/publish_review.py`: gera preview e publica somente após confirmação.
+- `scripts/publish_review.py`: gera preview e publica somente após confirmação do usuário na conversa.
 
 ## Requisitos
 
 - Python 3.9+.
 - Git.
 - GitHub: GitHub CLI (`gh`) autenticado.
-- GitLab Self-Managed: GitLab CLI (`glab`) autenticado para coleta; `GITLAB_TOKEN` com escopo `api` para publicação.
+- GitLab Self-Managed: GitLab CLI (`glab`) autenticado no host, com escopo `api`, para coleta e publicação.
 - Token GitLab não deve ser salvo nos arquivos da skill.
 
 ## Instalação
@@ -33,11 +33,10 @@ Consulte a documentação do agente para o caminho global de skills.
 
 ```powershell
 $env:GITLAB_HOST = "gitlab.suaempresa.com.br"
-$env:GITLAB_TOKEN = "TOKEN_COM_ESCOPO_API"
 glab auth login --hostname gitlab.suaempresa.com.br
 ```
 
-O token é necessário para publicar. Para revisão/preview, `glab` pode usar sua própria sessão autenticada.
+A coleta e a publicação usam a sessão do `glab`; não é preciso definir `GITLAB_TOKEN`. Se a variável existir, o `glab` a usa no lugar da sessão, e ela precisa ter escopo `api`.
 
 ## Fluxo
 
@@ -46,7 +45,7 @@ O token é necessário para publicar. Para revisão/preview, `glab` pode usar su
 3. Gere `findings.json`.
 4. Execute `python scripts/review_gate.py findings.json`.
 5. Execute `python scripts/publish_review.py findings.json` para preview.
-6. Somente após pedido explícito do usuário, execute `python scripts/publish_review.py findings.json --publish` e confirme digitando `PUBLISH`.
+6. Somente depois que o usuário confirmar a publicação na conversa, execute `python scripts/publish_review.py findings.json --publish`. O script publica sem pedir outra confirmação.
 
 O modo padrão nunca publica.
 
