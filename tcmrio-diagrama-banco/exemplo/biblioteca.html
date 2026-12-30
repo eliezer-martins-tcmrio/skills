@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modelo de dados da biblioteca</title>
+<style>
+
+:root{
+  color-scheme:light;
+  --ink:#12293d;--muted:#52677a;--line:#d5dee6;--bg:#fff;--soft:#f3f6f9;
+  --navy:#092f57;--petrol:#23708a;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #3896b4;outline-offset:2px}
+code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.88em;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}
+.wrap{padding-inline:max(20px,2.5vw)}
+
+header{background:var(--navy);color:#fff;padding-block:20px 18px}
+header h1{font-size:clamp(30px,3.4vw,42px);line-height:1.1;font-weight:650;letter-spacing:-.01em;text-wrap:balance}
+header p{max-width:150ch;margin-top:6px;font-size:17px;text-wrap:pretty;color:color-mix(in srgb,var(--navy) 16%,#fff)}
+header b{color:#fff;font-weight:650}
+
+/* roteiros */
+.tours{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:18px 14px}
+.tours[hidden]{display:none}
+.tours[hidden]~.main{padding-top:20px}
+.tours>span{color:var(--muted);margin-right:6px}
+.tours button{min-height:42px;padding:6px 16px;border:1px solid var(--line);border-radius:8px;background:#fff;font-weight:600}
+.tours button:hover{border-color:var(--petrol);color:var(--petrol)}
+.tours button[aria-pressed=true]{background:var(--petrol);border-color:var(--petrol);color:#fff}
+.step{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;background:var(--soft);border-radius:10px;padding:14px 18px;margin-bottom:16px;min-height:92px}
+.step[hidden]{display:none}
+.step small{color:var(--muted);font-size:14px}
+.step h2{font-size:19px;line-height:1.3}
+.step p{max-width:95ch}
+.nav{display:flex;gap:8px}
+.nav button{min-height:44px;padding:6px 18px;border-radius:8px;border:1px solid var(--petrol);background:#fff;color:var(--petrol);font-weight:600}
+.nav button.go{background:var(--petrol);color:#fff}
+.nav button:disabled{opacity:.4;cursor:default}
+
+/* diagrama */
+.main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+.view{overflow-x:auto;overflow-y:hidden}
+.sizer{position:relative;margin-inline:auto}
+.stage{position:absolute;left:0;top:0;transform-origin:0 0}
+.band{position:absolute;background:var(--t);border-radius:14px}
+.band h2{position:absolute;left:16px;top:10px;font-size:17px;color:var(--c);font-weight:700}
+.stage svg{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.card{position:absolute;background:#fff;border:1px solid color-mix(in srgb,var(--c) 38%,#fff);border-radius:9px;cursor:pointer;transition:opacity .2s,box-shadow .2s;overflow:hidden}
+.card:hover{box-shadow:0 3px 12px #0929401f}
+.card button{display:block;width:100%;height:50px;border:0;background:var(--c);color:#fff;text-align:left;padding:5px 10px;line-height:1.2}
+.card button b{display:block;font-size:15.5px;font-weight:650}
+.card button b,.card button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card button span{display:block;font-size:12px;opacity:.88}
+.card.ref{border-style:dashed;border-color:var(--c)}
+.panel .top a{color:var(--petrol);font-weight:600}
+.card.ref button,.card.dom button{background:var(--t);color:var(--c);border-bottom:1px solid color-mix(in srgb,var(--c) 22%,#fff)}
+.card:has(button:focus-visible){outline:3px solid #3896b4;outline-offset:2px}
+.card button:focus-visible{outline:0}
+.card ul{list-style:none;margin:0;padding:4px 0}
+.card li{height:24px;display:flex;align-items:center;gap:5px;padding:0 8px;font-size:14px;white-space:nowrap}
+.card li svg{position:static;width:13px;height:13px;flex:none}
+.card li i{width:13px;flex:none}
+.card li.pk{font-weight:650}
+.card li.opt{color:var(--muted)}
+.card li span{overflow:hidden;text-overflow:ellipsis}
+.card li em{margin-left:auto;flex:none;font-style:normal;font-size:12px;color:var(--muted);font-weight:400}
+.card li em.fk{color:var(--c);font-weight:700}
+.card li.lit{background:color-mix(in srgb,var(--c) 16%,#fff)}
+.card.sel{box-shadow:0 0 0 3px var(--c),0 6px 18px #09294033}
+.focus .card:not(.on){opacity:.24}
+.edge path{fill:none;stroke:#7d92a5;stroke-width:1.6;transition:stroke .2s,opacity .2s}
+.edge.dash path{stroke-dasharray:6 5}
+.edge rect{fill:#fff;stroke:#7d92a5}
+.edge text{font-size:12px;font-weight:700;fill:var(--ink);text-anchor:middle}
+.focus .edge:not(.on){opacity:.14}
+.focus .edge.on path{stroke:var(--navy);stroke-width:2.6}
+.focus .edge.on rect{stroke:var(--navy)}
+.edge.hot path{stroke:#d9480f!important;stroke-width:3.4!important}
+.edge.hot rect{stroke:#d9480f!important}
+.legend{display:flex;flex-wrap:wrap;gap:6px 24px;padding:12px 0 0;margin:0;color:var(--muted);font-size:14.5px;list-style:none}
+.legend li{display:flex;align-items:center;gap:7px}
+.legend b{color:var(--ink)}
+.legend svg{flex:none}
+.jump{position:fixed;right:20px;bottom:20px;z-index:5;min-height:44px;padding:8px 18px;border:0;border-radius:22px;background:var(--navy);color:#fff;font-weight:600;box-shadow:0 4px 16px #0929404d}
+.jump[hidden]{display:none}
+
+/* painel */
+.panel{border:1px solid var(--line);border-radius:12px;background:#fff;scroll-margin-top:16px}
+.panel .top{padding:16px 18px 14px;background:var(--t,var(--soft));border-radius:12px 12px 0 0}
+.panel h2{font-size:22px;line-height:1.2;color:var(--c,var(--ink))}
+.panel .top code{color:var(--muted)}
+.panel .top p{margin-top:8px}
+.panel .rows{color:var(--muted);font-size:14.5px}
+.panel section{padding:14px 18px;border-top:1px solid var(--line)}
+.panel h3{font-size:16px;margin-bottom:8px}
+.rel{list-style:none;margin:0 -8px;padding:0}
+.rel button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:8px}
+.rel button:hover,.rel button:focus-visible{background:var(--soft)}
+.rel small{display:block;color:var(--muted);font-size:13.5px}
+.ext{margin:0;padding-left:18px}
+.vals{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.vals li{background:var(--t);border-radius:6px;padding:3px 9px;font-size:14.5px}
+.vals b{color:var(--c)}
+.cols{margin:0}
+.cols div{padding:7px 0;border-top:1px solid #e8edf2}
+.cols div:first-child{border:0;padding-top:0}
+.cols dt{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;font-weight:650}
+.cols dt span{font-weight:400;font-size:13.5px;color:var(--muted)}
+.cols dt mark{background:var(--t);color:var(--c);border-radius:4px;padding:0 5px;font-size:12.5px}
+.cols dd{margin:0;font-size:14.5px;color:#3a5166}
+
+/* seções */
+.sec{padding-block:44px 0}
+.sec>h2{font-size:28px;line-height:1.15;margin-bottom:20px;text-wrap:balance}
+.ideias{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px}
+.ideias h3,.cuidados h3{font-size:19px;line-height:1.3;margin-bottom:6px}
+.pares{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+.pares th{font-weight:600;color:var(--muted);text-align:left;font-size:14px}
+.pares td,.pares th{padding:5px 0;border-bottom:1px solid var(--line)}
+.pares :is(td,th)+:is(td,th){text-align:right;font-variant-numeric:tabular-nums;padding-left:10px}
+pre{margin:12px 0 0;background:var(--navy);color:#e6eff6;border-radius:8px;padding:12px 14px;overflow-x:auto;font:13.5px/1.55 Consolas,"Cascadia Mono",monospace}
+pre b{color:#8fd3e8;font-weight:400}
+.cuidados{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.cuidados li{padding:16px 0;border-top:1px solid var(--line)}
+.cuidados button{border:0;background:none;padding:4px 0;color:var(--petrol);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+footer{margin-top:44px;padding-block:18px 28px;background:var(--soft);color:var(--muted);font-size:14.5px}
+
+@media(min-width:1480px){
+  .main{grid-template-columns:minmax(0,1fr) 350px}
+  .panel{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+}
+@media(min-width:760px) and (max-width:1479px){
+  .cols{columns:2;column-gap:36px}.cols div{break-inside:avoid}
+}
+@media(max-width:900px){.ideias,.cuidados{grid-template-columns:minmax(0,1fr)}.ideias{gap:28px}}
+@media(max-width:700px){.step{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.tours,.step,.jump{display:none!important}.panel{max-height:none}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Modelo de dados da biblioteca</h1>
+  <p>São <b>8 tabelas</b> e <b>9 relações</b>. O <b>livro</b> é a obra; o <b>exemplar</b> é a cópia que sai da estante. Todo empréstimo é de um exemplar, e toda reserva é de um livro.</p>
+</header>
+
+<main class="wrap">
+  <div class="tours" id="ui-roteiros" role="group" aria-label="Roteiros guiados"><span>Siga um processo:</span></div>
+  <div class="step" id="ui-passo" aria-live="polite" hidden></div>
+  <div class="main">
+    <div>
+      <div class="view" id="ui-vista" tabindex="0" role="region" aria-label="Diagrama das tabelas"><div class="sizer" id="ui-medida"><div class="stage" id="ui-palco"></div></div></div>
+      <ul class="legend"><li><svg width="14" height="14" viewBox="0 0 14 14"><use href="#ui-chave"/></svg>chave primária</li><li><b>FK</b> chave estrangeira no banco</li><li><b>1</b> exatamente um</li><li><b>0..1</b> nenhum ou um</li><li><b>N</b> zero ou mais</li><li><svg width="34" height="8"><path d="M0 4H34" stroke="#7d92a5" stroke-width="2"/></svg>o banco garante</li><li><svg width="34" height="8"><path d="M0 4H34" stroke="#7d92a5" stroke-width="2" stroke-dasharray="6 5"/></svg>sem FK no banco</li></ul>
+    </div>
+    <aside class="panel" id="ui-painel" aria-label="Detalhes da tabela"></aside>
+  </div>
+  <section class="sec"><h2>Livro, exemplar e empréstimo explicam quase tudo</h2><div class="ideias"><div><h3>Livro não é exemplar</h3><p>O livro é a obra; o exemplar é a cópia. Conte exemplares para saber quantos volumes existem.</p><table class="pares"><tr><th>Tabela</th><th>Linhas</th></tr><tr><td>Livros</td><td>210</td></tr><tr><td>Exemplares</td><td>530</td></tr></table></div><div><h3>Emprestado é o que não voltou</h3><p>Não há coluna de estado no empréstimo: ele está aberto enquanto <code>devolucao</code> for nula.</p><pre>SELECT *
+FROM emprestimo
+WHERE <b>devolucao IS NULL</b></pre></div><div><h3>Reserva e empréstimo não se ligam</h3><p>O caminho entre os dois passa pelo livro e pelo leitor.</p><table class="pares"><tr><th>Registro</th><th>Aponta para</th></tr><tr><td>Reserva</td><td><code>livro</code></td></tr><tr><td>Empréstimo</td><td><code>exemplar</code></td></tr></table></div></div></section>
+  <section class="sec"><h2>Cuidados ao usar estas tabelas</h2><ul class="cuidados" id="ui-cuidados"></ul></section>
+</main>
+<footer class="wrap">Exemplo com dados fictícios. Fonte: <code>schema.json</code>.</footer>
+<button class="jump" id="ui-pular" hidden></button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ui-chave" viewBox="0 0 14 14"><circle cx="4.5" cy="4.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.8 6.8 12 12M9.6 9.6l1.8-1.8" stroke="currentColor" stroke-width="1.8" fill="none"/></symbol></svg>
+
+<script>
+{
+const D={"L":1024,"H":527,"W":200,"onde":" no banco de demonstração","areas":{"acervo":{"nome":"Acervo","descricao":"O que a biblioteca tem: obras, autores e cópias.","cor":"#8a5a12"},"circulacao":{"nome":"Circulação","descricao":"O que sai, volta, atrasa e fica na fila.","cor":"#23708a"},"pessoas":{"nome":"Pessoas","descricao":"Quem retira os livros.","cor":"#092f57"}},"faixas":[{"area":"acervo","x":528,"y":0,"w":496,"h":527},{"area":"circulacao","x":264,"y":0,"w":232,"h":527},{"area":"pessoas","x":0,"y":0,"w":232,"h":527}],"tabelas":{"autor":{"nome":"Autores","fisico":"autor","area":"acervo","dominio":false,"externa":false,"desc":"Quem escreveu os livros.","linhas":84,"cartao":[{"n":"id","pk":true,"fk":false,"opt":false}],"colunas":[{"n":"id","tipo":"integer","nulo":false,"pk":true,"fk":false,"uk":false,"desc":"Identificador."},{"n":"nome","tipo":"varchar(120)","nulo":false,"pk":false,"fk":false,"uk":false,"desc":"Nome usado na capa."}],"fora":[],"x":808,"y":238,"h":82},"livro_autor":{"nome":"Autores do livro","fisico":"livro_autor","area":"acervo","dominio":false,"externa":false,"desc":"Liga cada livro aos seus autores.","linhas":246,"cartao":[{"n":"livro_id","pk":true,"fk":true,"opt":false},{"n":"autor_id","pk":true,"fk":true,"opt":false}],"colunas":[{"n":"livro_id","tipo":"integer","nulo":false,"pk":true,"fk":true,"uk":false,"desc":"Livro."},{"n":"autor_id","tipo":"integer","nulo":false,"pk":true,"fk":true,"uk":false,"desc":"Autor."}],"fora":[],"x":808,"y":80,"h":106},"livro":{"nome":"Livros","fisico":"livro","area":"acervo","dominio":false,"externa":false,"desc":"Obra catalogada, uma linha por edição.","linhas":210,"cartao":[{"n":"id","pk":true,"fk":false,"opt":false}],"colunas":[{"n":"id","tipo":"integer","nulo":false,"pk":true,"fk":false,"uk":false,"desc":"Identificador."},{"n":"isbn","tipo":"char(13)","nulo":true,"pk":false,"fk":false,"uk":true,"desc":"ISBN da edição."},{"n":"titulo","tipo":"varchar(200)","nulo":false,"pk":false,"fk":false,"uk":false,"desc":"Título."},{"n":"ano","tipo":"smallint","nulo":true,"pk":false,"fk":false,"uk":false,"desc":"Ano da edição."}],"fora":[],"x":544,"y":80,"h":82},"exemplar":{"nome":"Exemplares","fisico":"exemplar","area":"acervo","dominio":false,"externa":false,"valores":[["1","Disponível"],["2","Emprestado"],["3","Em reparo"]],"desc":"Cada cópia física de um livro.","linhas":530,"cartao":[{"n":"id","pk":true,"fk":false,"opt":false},{"n":"livro_id","pk":false,"fk":true,"opt":false},{"n":"situacao","pk":false,"fk":false,"opt":false}],"colunas":[{"n":"id","tipo":"integer","nulo":false,"pk":true,"fk":false,"uk":false,"desc":"Identificador."},{"n":"livro_id","tipo":"integer","nulo":false,"pk":false,"fk":true,"uk":false,"desc":"Livro da cópia."},{"n":"tombo","tipo":"varchar(20)","nulo":false,"pk":false,"fk":false,"uk":true,"desc":"Número da etiqueta na lombada."},{"n":"situacao","tipo":"smallint","nulo":false,"pk":false,"fk":false,"uk":false,"desc":"Situação da cópia, de 1 a 3."}],"fora":[],"x":544,"y":234,"h":130},"emprestimo":{"nome":"Empréstimos","fisico":"emprestimo","area":"circulacao","dominio":false,"externa":false,"desc":"Retirada de um exemplar por um leitor.","linhas":1874,"cartao":[{"n":"id","pk":true,"fk":false,"opt":false},{"n":"exemplar_id","pk":false,"fk":true,"opt":false},{"n":"leitor_id","pk":false,"fk":true,"opt":false},{"n":"devolucao","pk":false,"fk":false,"opt":true}],"colunas":[{"n":"id","tipo":"integer","nulo":false,"pk":true,"fk":false,"uk":false,"desc":"Identificador."},{"n":"exemplar_id","tipo":"integer","nulo":false,"pk":false,"fk":true,"uk":false,"desc":"Cópia retirada."},{"n":"leitor_id","tipo":"integer","nulo":false,"pk":false,"fk":true,"uk":false,"desc":"Quem retirou."},{"n":"retirada","tipo":"date","nulo":false,"pk":false,"fk":false,"uk":false,"desc":"Dia da retirada."},{"n":"prazo","tipo":"date","nulo":false,"pk":false,"fk":false,"uk":false,"desc":"Último dia para devolver."},{"n":"devolucao","tipo":"date","nulo":true,"pk":false,"fk":false,"uk":false,"desc":"Dia da devolução. Vazia enquanto o livro está com o leitor."}],"fora":[],"x":280,"y":210,"h":154},"multa":{"nome":"Multas","fisico":"multa","area":"circulacao","dominio":false,"externa":false,"desc":"Cobrança por atraso na devolução.","linhas":97,"cartao":[{"n":"emprestimo_id","pk":true,"fk":true,"opt":false}],"colunas":[{"n":"emprestimo_id","tipo":"integer","nulo":false,"pk":true,"fk":true,"uk":false,"desc":"Empréstimo em atraso."},{"n":"valor","tipo":"numeric(8,2)","nulo":false,"pk":false,"fk":false,"uk":false,"desc":"Valor cobrado."},{"n":"paga_em","tipo":"date","nulo":true,"pk":false,"fk":false,"uk":false,"desc":"Dia do pagamento."}],"fora":[],"x":280,"y":429,"h":82},"reserva":{"nome":"Reservas","fisico":"reserva","area":"circulacao","dominio":false,"externa":false,"desc":"Fila de espera por um livro.","linhas":41,"cartao":[{"n":"id","pk":true,"fk":false,"opt":false},{"n":"livro_id","pk":false,"fk":true,"opt":false},{"n":"leitor_id","pk":false,"fk":false,"opt":false}],"colunas":[{"n":"id","tipo":"integer","nulo":false,"pk":true,"fk":false,"uk":false,"desc":"Identificador."},{"n":"livro_id","tipo":"integer","nulo":false,"pk":false,"fk":true,"uk":false,"desc":"Livro desejado."},{"n":"leitor_id","tipo":"integer","nulo":false,"pk":false,"fk":false,"uk":false,"desc":"Quem espera."},{"n":"criada_em","tipo":"timestamp","nulo":false,"pk":false,"fk":false,"uk":false,"desc":"Define a ordem da fila."},{"n":"atendida_em","tipo":"timestamp","nulo":true,"pk":false,"fk":false,"uk":false,"desc":"Preenchida quando o leitor é avisado."}],"fora":[],"x":280,"y":56,"h":130},"leitor":{"nome":"Leitores","fisico":"leitor","area":"pessoas","dominio":false,"externa":false,"desc":"Pessoa com cadastro para retirar livros.","linhas":320,"cartao":[{"n":"id","pk":true,"fk":false,"opt":false},{"n":"indicado_por","pk":false,"fk":true,"opt":true}],"colunas":[{"n":"id","tipo":"integer","nulo":false,"pk":true,"fk":false,"uk":false,"desc":"Identificador."},{"n":"nome","tipo":"varchar(120)","nulo":false,"pk":false,"fk":false,"uk":false,"desc":"Nome."},{"n":"email","tipo":"varchar(120)","nulo":true,"pk":false,"fk":false,"uk":false,"desc":"E-mail para avisos."},{"n":"indicado_por","tipo":"integer","nulo":true,"pk":false,"fk":true,"uk":false,"desc":"Leitor que indicou o cadastro."}],"fora":[],"x":16,"y":181,"h":106}},"relacoes":[{"p":"livro","f":"livro_autor","cols":["livro_id"],"pcols":["id"],"logica":false,"frase":"Um livro pode ter vários autores.","d":"M744 146L768 146Q776 146 784 146L808 146","a":[756,146],"b":[796,146],"ra":"1","rb":"N","la":17,"lb":17},{"p":"autor","f":"livro_autor","cols":["autor_id"],"pcols":["id"],"logica":false,"frase":"Um autor pode ter vários livros.","d":"M908 238L908 186","a":[908,224],"b":[908,200],"ra":"1","rb":"N","la":17,"lb":17},{"p":"livro","f":"exemplar","cols":["livro_id"],"pcols":["id"],"logica":false,"frase":"Um livro tem uma linha para cada cópia física.","d":"M644 162L644 234","a":[644,176],"b":[644,220],"ra":"1","rb":"N","la":17,"lb":17},{"p":"exemplar","f":"emprestimo","cols":["exemplar_id"],"pcols":["id"],"logica":false,"frase":"Um exemplar tem vários empréstimos ao longo do tempo.","d":"M544 300L520 300Q512 300 504 300L480 300","a":[532,300],"b":[492,300],"ra":"1","rb":"N","la":17,"lb":17},{"p":"leitor","f":"emprestimo","cols":["leitor_id"],"pcols":["id"],"logica":false,"frase":"Um leitor pode ter vários empréstimos.","d":"M216 255L240 255Q248 255 248 263L248 316Q248 324 256 324L280 324","a":[228,255],"b":[268,324],"ra":"1","rb":"N","la":17,"lb":17},{"p":"emprestimo","f":"multa","cols":["emprestimo_id"],"pcols":["id"],"logica":false,"frase":"Um empréstimo gera no máximo uma multa.","d":"M380 364L380 429","a":[380,378],"b":[380,415],"ra":"1","rb":"0..1","la":17,"lb":29},{"p":"livro","f":"reserva","cols":["livro_id"],"pcols":["id"],"logica":false,"frase":"A reserva é do livro. Serve qualquer exemplar.","d":"M544 146L520 146Q512 146 504 146L480 146","a":[532,146],"b":[492,146],"ra":"1","rb":"N","la":17,"lb":17},{"p":"leitor","f":"leitor","cols":["indicado_por"],"pcols":["id"],"logica":false,"frase":"Um leitor pode ter sido indicado por outro.","d":"M32 287L32 305Q32 313 40 313L96 313Q104 313 104 305L104 287","a":[52,313],"b":[86,313],"ra":"0..1","rb":"N","la":29,"lb":17},{"p":"leitor","f":"reserva","cols":["leitor_id"],"pcols":["id"],"logica":true,"frase":"Quem está na fila. O banco não confere se o leitor existe.","d":"M216 239L240 239Q248 239 248 231L248 178Q248 170 256 170L280 170","a":[228,239],"b":[268,170],"ra":"1","rb":"N","la":17,"lb":17}],"roteiros":[{"nome":"Emprestar um livro","passos":[{"titulo":"O leitor escolhe uma obra","texto":"A busca é em `livro`, que guarda o título e o ISBN.","tabelas":["livro"],"relacoes":[]},{"titulo":"A biblioteca acha uma cópia","texto":"Serve qualquer exemplar com `situacao` 1 Disponível.","tabelas":["exemplar"],"relacoes":[2]},{"titulo":"A retirada é registrada","texto":"O empréstimo liga o exemplar ao leitor e define o `prazo`. A `devolucao` começa vazia.","tabelas":["emprestimo","leitor"],"relacoes":[3,4]}]},{"nome":"Devolver com atraso","passos":[{"titulo":"O exemplar volta","texto":"`devolucao` recebe a data, e o exemplar volta à situação 1 Disponível.","tabelas":["emprestimo","exemplar"],"relacoes":[3]},{"titulo":"O atraso vira multa","texto":"Se a devolução passou do `prazo`, é criada uma multa para o empréstimo.","tabelas":["multa"],"relacoes":[5]},{"titulo":"A fila anda","texto":"A reserva mais antiga do livro sem `atendida_em` é a próxima.","tabelas":["reserva","leitor"],"relacoes":[8]}]}],"cuidados":[{"titulo":"A reserva aceita leitor inexistente","texto":"`reserva.leitor_id` não tem FK. Use `LEFT JOIN` ao listar a fila para não perder linhas.","tabela":"reserva"},{"titulo":"O ISBN pode faltar","texto":"A coluna é única, mas aceita nulo. Não a use para identificar um livro.","tabela":"livro"}]};
+const $=id=>document.getElementById('ui-'+id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rico=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+const num=n=>n.toLocaleString('pt-BR');
+const T=D.tabelas,R=D.relacoes,A=D.areas,ROT=D.roteiros,areas=Object.keys(A);
+const cor=a=>`--c:${A[a].cor};--t:color-mix(in srgb,${A[a].cor} 9%,#fff)`;
+
+// ---------- desenho ----------
+const pilula=([x,y],t,w)=>`<rect x="${x-w/2}" y="${y-8}" width="${w}" height="16" rx="8"/><text x="${x}" y="${y+4.2}">${t}</text>`;
+$('palco').style.cssText=`width:${D.L}px;height:${D.H}px`;
+$('palco').innerHTML=
+  D.faixas.map(f=>`<div class="band" style="${cor(f.area)};left:${f.x}px;top:${f.y}px;width:${f.w}px;height:${f.h}px"><h2>${esc(A[f.area].nome)}</h2></div>`).join('')+
+  `<svg width="${D.L}" height="${D.H}" aria-hidden="true">${R.map(r=>`<g class="edge${r.logica?' dash':''}"><path d="${r.d}"/>${pilula(r.a,r.ra,r.la)}${pilula(r.b,r.rb,r.lb)}</g>`).join('')}</svg>`+
+  Object.entries(T).map(([k,t])=>`<div class="card${t.dominio?' dom':''}${t.externa?' ref':''}" data-k="${esc(k)}" style="${cor(t.area)};left:${t.x}px;top:${t.y}px;width:${D.W}px;height:${t.h}px"><button><b>${esc(t.nome)}</b><span>${esc(t.fisico)}</span></button><ul>${
+    t.cartao.map(c=>{
+      const m=c.ref?`<em class="${c.ref.fk?'fk':''}" title="${esc(c.ref.texto)}">${c.ref.fk?'FK ↗':c.ref.curto?'↗':'↗ '+esc(c.ref.nome)}</em>`:c.fk?'<em class="fk">FK</em>':'';
+      return `<li data-c="${esc(c.n)}" class="${c.pk?'pk':''}${c.opt?' opt':''}">${c.pk?'<svg><use href="#ui-chave"/></svg>':'<i></i>'}<span>${esc(c.n)}</span>${m}</li>`}).join('')}</ul></div>`).join('');
+
+const cartoes=[...document.querySelectorAll('.card')],porK=Object.fromEntries(cartoes.map(c=>[c.dataset.k,c]));
+const linhas=[...document.querySelectorAll('.edge')];
+function ajustar(){
+  const s=Math.max(.8,Math.min(1.2,$('vista').clientWidth/D.L));
+  $('palco').style.transform=`scale(${s})`;
+  $('medida').style.cssText=`width:${Math.floor(D.L*s)}px;height:${Math.ceil(D.H*s)}px`;
+}
+new ResizeObserver(ajustar).observe($('vista'));ajustar();
+
+// ---------- estado ----------
+const st={sel:null,rot:-1,passo:0};
+const acender=(i,on)=>{
+  const r=R[i];
+  linhas[i].classList.toggle('hot',on);
+  for(const [t,cs] of [[r.p,r.pcols],[r.f,r.cols]])for(const c of cs)porK[t].querySelector(`[data-c="${CSS.escape(c)}"]`)?.classList.toggle('lit',on);
+};
+function pintar(){
+  const on=new Set,ls=new Set,passo=st.rot>=0&&ROT[st.rot].passos[st.passo];
+  if(passo)ROT[st.rot].passos.slice(0,st.passo+1).forEach(s=>{s.tabelas.forEach(t=>on.add(t));s.relacoes.forEach(i=>ls.add(i))});
+  else if(st.sel){
+    on.add(st.sel);
+    R.forEach((r,i)=>{if(r.p===st.sel||r.f===st.sel){on.add(r.p);on.add(r.f);ls.add(i)}});
+  }
+  const agora=passo?passo.tabelas:[st.sel];
+  $('palco').classList.toggle('focus',on.size>0);
+  cartoes.forEach(c=>{const k=c.dataset.k;c.classList.toggle('on',on.has(k));c.classList.toggle('sel',agora.includes(k));c.querySelector('button').setAttribute('aria-pressed',k===st.sel)});
+  R.forEach((r,i)=>{acender(i,false);linhas[i].classList.toggle('on',ls.has(i))});
+  if(passo)passo.relacoes.forEach(i=>acender(i,true));
+  $('roteiros').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===st.rot));
+  painel();faixaPasso(passo);pular();
+}
+function faixaPasso(s){
+  const box=$('passo');box.hidden=!s;
+  if(!s)return;
+  const {nome,passos}=ROT[st.rot],fim=st.passo===passos.length-1;
+  if(!box.firstChild){
+    box.innerHTML='<div><small></small><h2></h2><p></p></div><div class="nav"><button>Anterior</button><button class="go"></button></div>';
+    const [a,b]=box.querySelectorAll('button');
+    a.onclick=()=>ir(st.passo-1);
+    b.onclick=()=>st.passo===ROT[st.rot].passos.length-1?limpar():ir(st.passo+1);
+  }
+  box.querySelector('small').textContent=`${nome}: passo ${st.passo+1} de ${passos.length}`;
+  box.querySelector('h2').textContent=s.titulo;
+  box.querySelector('p').innerHTML=rico(s.texto);
+  const [a,b]=box.querySelectorAll('button');
+  a.disabled=!st.passo;b.textContent=fim?'Concluir':'Próximo';
+}
+const endereco=h=>history.replaceState(null,'',h||location.pathname+location.search);
+function ir(i){st.passo=i;st.sel=ROT[st.rot].passos[i].tabelas[0];pintar();mostrar(st.sel)}
+function mostrar(k){ // em telas estreitas, traz a tabela para a parte visível do diagrama
+  const v=$('vista'),s=$('medida').clientWidth/D.L,x=T[k].x*s,w=D.W*s;
+  if(x<v.scrollLeft||x+w>v.scrollLeft+v.clientWidth)v.scrollLeft=x+w/2-v.clientWidth/2;
+}
+function limpar(){st.sel=null;st.rot=-1;st.passo=0;endereco();pintar()}
+function escolher(k){st.rot=-1;st.sel=k;endereco('#'+encodeURIComponent(k));pintar();mostrar(k)}
+
+function painel(){
+  const p=$('painel');
+  if(!st.sel){
+    p.style.cssText='';
+    p.innerHTML=`<div class="top"><h2>Por onde começar</h2><p>Clique em uma tabela para ver o que ela guarda, com quem se liga e todas as colunas.${ROT.length?' Ou siga um processo para ver as tabelas entrarem em ação.':''}</p></div>`+
+      (areas.length>1?`<section><h3>As áreas</h3><dl class="cols">${areas.map(a=>`<div><dt>${esc(A[a].nome)}</dt><dd>${rico(A[a].descricao)}</dd></div>`).join('')}</dl></section>`:'');
+    return;
+  }
+  const k=st.sel,t=T[k],rel=R.map((r,i)=>[r,i]).filter(([r])=>r.p===k||r.f===k);
+  p.style.cssText=cor(t.area);
+  p.innerHTML=`<div class="top"><h2>${esc(t.nome)}</h2><code>${esc(t.fisico)}</code><p>${rico(t.desc)}</p>${t.linhas==null?'':`<p class="rows">${num(t.linhas)} ${t.linhas===1?'linha':'linhas'}${esc(D.onde)}</p>`}${t.link?`<p><a href="${esc(t.link)}">Abrir o diagrama desta tabela</a></p>`:''}</div>`+
+   (t.valores?`<section><h3>Valores</h3><ul class="vals">${t.valores.map(v=>Array.isArray(v)?`<li><b>${esc(v[0])}</b> ${esc(v[1])}</li>`:`<li>${esc(v)}</li>`).join('')}</ul></section>`:'')+
+   (rel.length||t.fora.length?`<section>${rel.length?`<h3>Relações</h3><ul class="rel">${rel.map(([r,i])=>{const o=r.p===k?r.f:r.p;return `<li><button data-r="${i}" data-go="${esc(o)}"><b>${esc(T[o].nome)}</b><br>${rico(r.frase)}<small>por ${esc(r.cols.join(' + '))}${r.logica?' (sem FK)':''}</small></button></li>`}).join('')}</ul>`:''}${
+     t.fora.length?`<h3${rel.length?' style="margin-top:12px"':''}>Fora do diagrama</h3><ul class="ext">${t.fora.map(([c,x])=>`<li><b>${esc(c)}</b>: ${esc(x)}</li>`).join('')}</ul>`:''}</section>`:'')+
+   `<section><h3>${t.colunas.length>1?`Todas as ${t.colunas.length} colunas`:'A única coluna'}</h3><dl class="cols">${t.colunas.map(c=>`<div><dt>${esc(c.n)}${c.pk?'<mark>PK</mark>':''}${c.fk?'<mark>FK</mark>':''}${c.uk?'<mark>única</mark>':''}<span>${esc(c.tipo)}${c.nulo?', aceita nulo':''}</span></dt>${c.desc?`<dd>${rico(c.desc)}</dd>`:''}</div>`).join('')}</dl></section>`;
+  p.scrollTop=0;
+}
+function pular(){
+  const b=$('pular');
+  b.hidden=!st.sel||st.rot>=0||$('painel').getBoundingClientRect().top<innerHeight-120;
+  if(!b.hidden)b.textContent=`Ver detalhes de ${T[st.sel].nome} ↓`;
+}
+addEventListener('scroll',pular,{passive:true});addEventListener('resize',pular);
+$('pular').onclick=()=>$('painel').scrollIntoView({behavior:'smooth'});
+
+$('palco').addEventListener('click',e=>{const c=e.target.closest('.card'),k=c?.dataset.k;c&&!(k===st.sel&&st.rot<0)?escolher(k):limpar()});
+$('painel').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)escolher(b.dataset.go)});
+for(const [ev,on] of [['mouseover',true],['mouseout',false],['focusin',true],['focusout',false]])
+  $('painel').addEventListener(ev,e=>{const b=e.target.closest('[data-r]');if(b&&st.rot<0)acender(+b.dataset.r,on)});
+addEventListener('keydown',e=>{if(e.key==='Escape')limpar()});
+$('roteiros').hidden=!ROT.length;
+$('roteiros').insertAdjacentHTML('beforeend',ROT.map(r=>`<button>${esc(r.nome)}</button>`).join(''));
+$('roteiros').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(st.rot===i)return limpar();st.rot=i;endereco();ir(0)});
+
+if($('cuidados')){
+  $('cuidados').innerHTML=D.cuidados.map(c=>`<li><h3>${rico(c.titulo)}</h3><p>${rico(c.texto)}</p><button data-t="${esc(c.tabela)}">Ver ${esc(T[c.tabela].nome)} no diagrama</button></li>`).join('');
+  $('cuidados').onclick=e=>{const b=e.target.closest('[data-t]');if(b){escolher(b.dataset.t);$('vista').scrollIntoView({behavior:'smooth'})}};
+}
+let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}
+if(Object.hasOwn(T,h))st.sel=h;
+pintar();
+if(st.sel)mostrar(st.sel);
+}
+</script>
+</body>
+</html>

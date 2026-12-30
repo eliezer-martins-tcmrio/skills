@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>/*{TITULO}*/</title>
+<style>
+/*{FONTE}*/
+:root{
+  color-scheme:light;
+  --ink:#12293d;--muted:#52677a;--line:#d5dee6;--bg:#fff;--soft:#f3f6f9;
+  --navy:/*{CABECALHO}*/;--petrol:/*{DESTAQUE}*/;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 /*{FAMILIA}*/"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #3896b4;outline-offset:2px}
+code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.88em;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}
+.wrap{padding-inline:max(20px,2.5vw)}
+
+header{background:var(--navy);color:#fff;padding-block:20px 18px}
+header h1{font-size:clamp(30px,3.4vw,42px);line-height:1.1;font-weight:650;letter-spacing:-.01em;text-wrap:balance}
+header p{max-width:150ch;margin-top:6px;font-size:17px;text-wrap:pretty;color:color-mix(in srgb,var(--navy) 16%,#fff)}
+header b{color:#fff;font-weight:650}
+
+/* roteiros */
+.tours{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:18px 14px}
+.tours[hidden]{display:none}
+.tours[hidden]~.main{padding-top:20px}
+.tours>span{color:var(--muted);margin-right:6px}
+.tours button{min-height:42px;padding:6px 16px;border:1px solid var(--line);border-radius:8px;background:#fff;font-weight:600}
+.tours button:hover{border-color:var(--petrol);color:var(--petrol)}
+.tours button[aria-pressed=true]{background:var(--petrol);border-color:var(--petrol);color:#fff}
+.step{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;background:var(--soft);border-radius:10px;padding:14px 18px;margin-bottom:16px;min-height:92px}
+.step[hidden]{display:none}
+.step small{color:var(--muted);font-size:14px}
+.step h2{font-size:19px;line-height:1.3}
+.step p{max-width:95ch}
+.nav{display:flex;gap:8px}
+.nav button{min-height:44px;padding:6px 18px;border-radius:8px;border:1px solid var(--petrol);background:#fff;color:var(--petrol);font-weight:600}
+.nav button.go{background:var(--petrol);color:#fff}
+.nav button:disabled{opacity:.4;cursor:default}
+
+/* diagrama */
+.main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+.view{overflow-x:auto;overflow-y:hidden}
+.sizer{position:relative;margin-inline:auto}
+.stage{position:absolute;left:0;top:0;transform-origin:0 0}
+.band{position:absolute;background:var(--t);border-radius:14px}
+.band h2{position:absolute;left:16px;top:10px;font-size:17px;color:var(--c);font-weight:700}
+.stage svg{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.card{position:absolute;background:#fff;border:1px solid color-mix(in srgb,var(--c) 38%,#fff);border-radius:9px;cursor:pointer;transition:opacity .2s,box-shadow .2s;overflow:hidden}
+.card:hover{box-shadow:0 3px 12px #0929401f}
+.card button{display:block;width:100%;height:50px;border:0;background:var(--c);color:#fff;text-align:left;padding:5px 10px;line-height:1.2}
+.card button b{display:block;font-size:15.5px;font-weight:650}
+.card button b,.card button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card button span{display:block;font-size:12px;opacity:.88}
+.card.ref{border-style:dashed;border-color:var(--c)}
+.panel .top a{color:var(--petrol);font-weight:600}
+.card.ref button,.card.dom button{background:var(--t);color:var(--c);border-bottom:1px solid color-mix(in srgb,var(--c) 22%,#fff)}
+.card:has(button:focus-visible){outline:3px solid #3896b4;outline-offset:2px}
+.card button:focus-visible{outline:0}
+.card ul{list-style:none;margin:0;padding:4px 0}
+.card li{height:24px;display:flex;align-items:center;gap:5px;padding:0 8px;font-size:14px;white-space:nowrap}
+.card li svg{position:static;width:13px;height:13px;flex:none}
+.card li i{width:13px;flex:none}
+.card li.pk{font-weight:650}
+.card li.opt{color:var(--muted)}
+.card li span{overflow:hidden;text-overflow:ellipsis}
+.card li em{margin-left:auto;flex:none;font-style:normal;font-size:12px;color:var(--muted);font-weight:400}
+.card li em.fk{color:var(--c);font-weight:700}
+.card li.lit{background:color-mix(in srgb,var(--c) 16%,#fff)}
+.card.sel{box-shadow:0 0 0 3px var(--c),0 6px 18px #09294033}
+.focus .card:not(.on){opacity:.24}
+.edge path{fill:none;stroke:#7d92a5;stroke-width:1.6;transition:stroke .2s,opacity .2s}
+.edge.dash path{stroke-dasharray:6 5}
+.edge rect{fill:#fff;stroke:#7d92a5}
+.edge text{font-size:12px;font-weight:700;fill:var(--ink);text-anchor:middle}
+.focus .edge:not(.on){opacity:.14}
+.focus .edge.on path{stroke:var(--navy);stroke-width:2.6}
+.focus .edge.on rect{stroke:var(--navy)}
+.edge.hot path{stroke:#d9480f!important;stroke-width:3.4!important}
+.edge.hot rect{stroke:#d9480f!important}
+.legend{display:flex;flex-wrap:wrap;gap:6px 24px;padding:12px 0 0;margin:0;color:var(--muted);font-size:14.5px;list-style:none}
+.legend li{display:flex;align-items:center;gap:7px}
+.legend b{color:var(--ink)}
+.legend svg{flex:none}
+.jump{position:fixed;right:20px;bottom:20px;z-index:5;min-height:44px;padding:8px 18px;border:0;border-radius:22px;background:var(--navy);color:#fff;font-weight:600;box-shadow:0 4px 16px #0929404d}
+.jump[hidden]{display:none}
+
+/* painel */
+.panel{border:1px solid var(--line);border-radius:12px;background:#fff;scroll-margin-top:16px}
+.panel .top{padding:16px 18px 14px;background:var(--t,var(--soft));border-radius:12px 12px 0 0}
+.panel h2{font-size:22px;line-height:1.2;color:var(--c,var(--ink))}
+.panel .top code{color:var(--muted)}
+.panel .top p{margin-top:8px}
+.panel .rows{color:var(--muted);font-size:14.5px}
+.panel section{padding:14px 18px;border-top:1px solid var(--line)}
+.panel h3{font-size:16px;margin-bottom:8px}
+.rel{list-style:none;margin:0 -8px;padding:0}
+.rel button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:8px}
+.rel button:hover,.rel button:focus-visible{background:var(--soft)}
+.rel small{display:block;color:var(--muted);font-size:13.5px}
+.ext{margin:0;padding-left:18px}
+.vals{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.vals li{background:var(--t);border-radius:6px;padding:3px 9px;font-size:14.5px}
+.vals b{color:var(--c)}
+.cols{margin:0}
+.cols div{padding:7px 0;border-top:1px solid #e8edf2}
+.cols div:first-child{border:0;padding-top:0}
+.cols dt{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;font-weight:650}
+.cols dt span{font-weight:400;font-size:13.5px;color:var(--muted)}
+.cols dt mark{background:var(--t);color:var(--c);border-radius:4px;padding:0 5px;font-size:12.5px}
+.cols dd{margin:0;font-size:14.5px;color:#3a5166}
+
+/* seções */
+.sec{padding-block:44px 0}
+.sec>h2{font-size:28px;line-height:1.15;margin-bottom:20px;text-wrap:balance}
+.ideias{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px}
+.ideias h3,.cuidados h3{font-size:19px;line-height:1.3;margin-bottom:6px}
+.pares{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+.pares th{font-weight:600;color:var(--muted);text-align:left;font-size:14px}
+.pares td,.pares th{padding:5px 0;border-bottom:1px solid var(--line)}
+.pares :is(td,th)+:is(td,th){text-align:right;font-variant-numeric:tabular-nums;padding-left:10px}
+pre{margin:12px 0 0;background:var(--navy);color:#e6eff6;border-radius:8px;padding:12px 14px;overflow-x:auto;font:13.5px/1.55 Consolas,"Cascadia Mono",monospace}
+pre b{color:#8fd3e8;font-weight:400}
+.cuidados{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.cuidados li{padding:16px 0;border-top:1px solid var(--line)}
+.cuidados button{border:0;background:none;padding:4px 0;color:var(--petrol);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+footer{margin-top:44px;padding-block:18px 28px;background:var(--soft);color:var(--muted);font-size:14.5px}
+
+@media(min-width:1480px){
+  .main{grid-template-columns:minmax(0,1fr) 350px}
+  .panel{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+}
+@media(min-width:760px) and (max-width:1479px){
+  .cols{columns:2;column-gap:36px}.cols div{break-inside:avoid}
+}
+@media(max-width:900px){.ideias,.cuidados{grid-template-columns:minmax(0,1fr)}.ideias{gap:28px}}
+@media(max-width:700px){.step{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.tours,.step,.jump{display:none!important}.panel{max-height:none}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>/*{TITULO}*/</h1>
+  <p>/*{RESUMO}*/</p>
+</header>
+
+<main class="wrap">
+  <div class="tours" id="ui-roteiros" role="group" aria-label="Roteiros guiados"><span>Siga um processo:</span></div>
+  <div class="step" id="ui-passo" aria-live="polite" hidden></div>
+  <div class="main">
+    <div>
+      <div class="view" id="ui-vista" tabindex="0" role="region" aria-label="Diagrama das tabelas"><div class="sizer" id="ui-medida"><div class="stage" id="ui-palco"></div></div></div>
+      <ul class="legend">/*{LEGENDA}*/</ul>
+    </div>
+    <aside class="panel" id="ui-painel" aria-label="Detalhes da tabela"></aside>
+  </div>
+  /*{IDEIAS}*/
+  /*{CUIDADOS}*/
+</main>
+<footer class="wrap">/*{RODAPE}*/</footer>
+<button class="jump" id="ui-pular" hidden></button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ui-chave" viewBox="0 0 14 14"><circle cx="4.5" cy="4.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.8 6.8 12 12M9.6 9.6l1.8-1.8" stroke="currentColor" stroke-width="1.8" fill="none"/></symbol></svg>
+
+<script>
+{
+const D=/*{DADOS}*/;
+const $=id=>document.getElementById('ui-'+id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rico=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+const num=n=>n.toLocaleString('pt-BR');
+const T=D.tabelas,R=D.relacoes,A=D.areas,ROT=D.roteiros,areas=Object.keys(A);
+const cor=a=>`--c:${A[a].cor};--t:color-mix(in srgb,${A[a].cor} 9%,#fff)`;
+
+// ---------- desenho ----------
+const pilula=([x,y],t,w)=>`<rect x="${x-w/2}" y="${y-8}" width="${w}" height="16" rx="8"/><text x="${x}" y="${y+4.2}">${t}</text>`;
+$('palco').style.cssText=`width:${D.L}px;height:${D.H}px`;
+$('palco').innerHTML=
+  D.faixas.map(f=>`<div class="band" style="${cor(f.area)};left:${f.x}px;top:${f.y}px;width:${f.w}px;height:${f.h}px"><h2>${esc(A[f.area].nome)}</h2></div>`).join('')+
+  `<svg width="${D.L}" height="${D.H}" aria-hidden="true">${R.map(r=>`<g class="edge${r.logica?' dash':''}"><path d="${r.d}"/>${pilula(r.a,r.ra,r.la)}${pilula(r.b,r.rb,r.lb)}</g>`).join('')}</svg>`+
+  Object.entries(T).map(([k,t])=>`<div class="card${t.dominio?' dom':''}${t.externa?' ref':''}" data-k="${esc(k)}" style="${cor(t.area)};left:${t.x}px;top:${t.y}px;width:${D.W}px;height:${t.h}px"><button><b>${esc(t.nome)}</b><span>${esc(t.fisico)}</span></button><ul>${
+    t.cartao.map(c=>{
+      const m=c.ref?`<em class="${c.ref.fk?'fk':''}" title="${esc(c.ref.texto)}">${c.ref.fk?'FK ↗':c.ref.curto?'↗':'↗ '+esc(c.ref.nome)}</em>`:c.fk?'<em class="fk">FK</em>':'';
+      return `<li data-c="${esc(c.n)}" class="${c.pk?'pk':''}${c.opt?' opt':''}">${c.pk?'<svg><use href="#ui-chave"/></svg>':'<i></i>'}<span>${esc(c.n)}</span>${m}</li>`}).join('')}</ul></div>`).join('');
+
+const cartoes=[...document.querySelectorAll('.card')],porK=Object.fromEntries(cartoes.map(c=>[c.dataset.k,c]));
+const linhas=[...document.querySelectorAll('.edge')];
+function ajustar(){
+  const s=Math.max(.8,Math.min(1.2,$('vista').clientWidth/D.L));
+  $('palco').style.transform=`scale(${s})`;
+  $('medida').style.cssText=`width:${Math.floor(D.L*s)}px;height:${Math.ceil(D.H*s)}px`;
+}
+new ResizeObserver(ajustar).observe($('vista'));ajustar();
+
+// ---------- estado ----------
+const st={sel:null,rot:-1,passo:0};
+const acender=(i,on)=>{
+  const r=R[i];
+  linhas[i].classList.toggle('hot',on);
+  for(const [t,cs] of [[r.p,r.pcols],[r.f,r.cols]])for(const c of cs)porK[t].querySelector(`[data-c="${CSS.escape(c)}"]`)?.classList.toggle('lit',on);
+};
+function pintar(){
+  const on=new Set,ls=new Set,passo=st.rot>=0&&ROT[st.rot].passos[st.passo];
+  if(passo)ROT[st.rot].passos.slice(0,st.passo+1).forEach(s=>{s.tabelas.forEach(t=>on.add(t));s.relacoes.forEach(i=>ls.add(i))});
+  else if(st.sel){
+    on.add(st.sel);
+    R.forEach((r,i)=>{if(r.p===st.sel||r.f===st.sel){on.add(r.p);on.add(r.f);ls.add(i)}});
+  }
+  const agora=passo?passo.tabelas:[st.sel];
+  $('palco').classList.toggle('focus',on.size>0);
+  cartoes.forEach(c=>{const k=c.dataset.k;c.classList.toggle('on',on.has(k));c.classList.toggle('sel',agora.includes(k));c.querySelector('button').setAttribute('aria-pressed',k===st.sel)});
+  R.forEach((r,i)=>{acender(i,false);linhas[i].classList.toggle('on',ls.has(i))});
+  if(passo)passo.relacoes.forEach(i=>acender(i,true));
+  $('roteiros').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===st.rot));
+  painel();faixaPasso(passo);pular();
+}
+function faixaPasso(s){
+  const box=$('passo');box.hidden=!s;
+  if(!s)return;
+  const {nome,passos}=ROT[st.rot],fim=st.passo===passos.length-1;
+  if(!box.firstChild){
+    box.innerHTML='<div><small></small><h2></h2><p></p></div><div class="nav"><button>Anterior</button><button class="go"></button></div>';
+    const [a,b]=box.querySelectorAll('button');
+    a.onclick=()=>ir(st.passo-1);
+    b.onclick=()=>st.passo===ROT[st.rot].passos.length-1?limpar():ir(st.passo+1);
+  }
+  box.querySelector('small').textContent=`${nome}: passo ${st.passo+1} de ${passos.length}`;
+  box.querySelector('h2').textContent=s.titulo;
+  box.querySelector('p').innerHTML=rico(s.texto);
+  const [a,b]=box.querySelectorAll('button');
+  a.disabled=!st.passo;b.textContent=fim?'Concluir':'Próximo';
+}
+const endereco=h=>history.replaceState(null,'',h||location.pathname+location.search);
+function ir(i){st.passo=i;st.sel=ROT[st.rot].passos[i].tabelas[0];pintar();mostrar(st.sel)}
+function mostrar(k){ // em telas estreitas, traz a tabela para a parte visível do diagrama
+  const v=$('vista'),s=$('medida').clientWidth/D.L,x=T[k].x*s,w=D.W*s;
+  if(x<v.scrollLeft||x+w>v.scrollLeft+v.clientWidth)v.scrollLeft=x+w/2-v.clientWidth/2;
+}
+function limpar(){st.sel=null;st.rot=-1;st.passo=0;endereco();pintar()}
+function escolher(k){st.rot=-1;st.sel=k;endereco('#'+encodeURIComponent(k));pintar();mostrar(k)}
+
+function painel(){
+  const p=$('painel');
+  if(!st.sel){
+    p.style.cssText='';
+    p.innerHTML=`<div class="top"><h2>Por onde começar</h2><p>Clique em uma tabela para ver o que ela guarda, com quem se liga e todas as colunas.${ROT.length?' Ou siga um processo para ver as tabelas entrarem em ação.':''}</p></div>`+
+      (areas.length>1?`<section><h3>As áreas</h3><dl class="cols">${areas.map(a=>`<div><dt>${esc(A[a].nome)}</dt><dd>${rico(A[a].descricao)}</dd></div>`).join('')}</dl></section>`:'');
+    return;
+  }
+  const k=st.sel,t=T[k],rel=R.map((r,i)=>[r,i]).filter(([r])=>r.p===k||r.f===k);
+  p.style.cssText=cor(t.area);
+  p.innerHTML=`<div class="top"><h2>${esc(t.nome)}</h2><code>${esc(t.fisico)}</code><p>${rico(t.desc)}</p>${t.linhas==null?'':`<p class="rows">${num(t.linhas)} ${t.linhas===1?'linha':'linhas'}${esc(D.onde)}</p>`}${t.link?`<p><a href="${esc(t.link)}">Abrir o diagrama desta tabela</a></p>`:''}</div>`+
+   (t.valores?`<section><h3>Valores</h3><ul class="vals">${t.valores.map(v=>Array.isArray(v)?`<li><b>${esc(v[0])}</b> ${esc(v[1])}</li>`:`<li>${esc(v)}</li>`).join('')}</ul></section>`:'')+
+   (rel.length||t.fora.length?`<section>${rel.length?`<h3>Relações</h3><ul class="rel">${rel.map(([r,i])=>{const o=r.p===k?r.f:r.p;return `<li><button data-r="${i}" data-go="${esc(o)}"><b>${esc(T[o].nome)}</b><br>${rico(r.frase)}<small>por ${esc(r.cols.join(' + '))}${r.logica?' (sem FK)':''}</small></button></li>`}).join('')}</ul>`:''}${
+     t.fora.length?`<h3${rel.length?' style="margin-top:12px"':''}>Fora do diagrama</h3><ul class="ext">${t.fora.map(([c,x])=>`<li><b>${esc(c)}</b>: ${esc(x)}</li>`).join('')}</ul>`:''}</section>`:'')+
+   `<section><h3>${t.colunas.length>1?`Todas as ${t.colunas.length} colunas`:'A única coluna'}</h3><dl class="cols">${t.colunas.map(c=>`<div><dt>${esc(c.n)}${c.pk?'<mark>PK</mark>':''}${c.fk?'<mark>FK</mark>':''}${c.uk?'<mark>única</mark>':''}<span>${esc(c.tipo)}${c.nulo?', aceita nulo':''}</span></dt>${c.desc?`<dd>${rico(c.desc)}</dd>`:''}</div>`).join('')}</dl></section>`;
+  p.scrollTop=0;
+}
+function pular(){
+  const b=$('pular');
+  b.hidden=!st.sel||st.rot>=0||$('painel').getBoundingClientRect().top<innerHeight-120;
+  if(!b.hidden)b.textContent=`Ver detalhes de ${T[st.sel].nome} ↓`;
+}
+addEventListener('scroll',pular,{passive:true});addEventListener('resize',pular);
+$('pular').onclick=()=>$('painel').scrollIntoView({behavior:'smooth'});
+
+$('palco').addEventListener('click',e=>{const c=e.target.closest('.card'),k=c?.dataset.k;c&&!(k===st.sel&&st.rot<0)?escolher(k):limpar()});
+$('painel').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)escolher(b.dataset.go)});
+for(const [ev,on] of [['mouseover',true],['mouseout',false],['focusin',true],['focusout',false]])
+  $('painel').addEventListener(ev,e=>{const b=e.target.closest('[data-r]');if(b&&st.rot<0)acender(+b.dataset.r,on)});
+addEventListener('keydown',e=>{if(e.key==='Escape')limpar()});
+$('roteiros').hidden=!ROT.length;
+$('roteiros').insertAdjacentHTML('beforeend',ROT.map(r=>`<button>${esc(r.nome)}</button>`).join(''));
+$('roteiros').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{if(st.rot===i)return limpar();st.rot=i;endereco();ir(0)});
+
+if($('cuidados')){
+  $('cuidados').innerHTML=D.cuidados.map(c=>`<li><h3>${rico(c.titulo)}</h3><p>${rico(c.texto)}</p><button data-t="${esc(c.tabela)}">Ver ${esc(T[c.tabela].nome)} no diagrama</button></li>`).join('');
+  $('cuidados').onclick=e=>{const b=e.target.closest('[data-t]');if(b){escolher(b.dataset.t);$('vista').scrollIntoView({behavior:'smooth'})}};
+}
+let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}
+if(Object.hasOwn(T,h))st.sel=h;
+pintar();
+if(st.sel)mostrar(st.sel);
+}
+</script>
+</body>
+</html>

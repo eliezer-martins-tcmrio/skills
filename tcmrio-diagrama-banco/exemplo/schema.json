@@ -1,0 +1,483 @@
+{
+ "meta": {
+  "engine": "postgres",
+  "engine_version": "16",
+  "schemas": [
+   "public"
+  ],
+  "environment": "demonstração",
+  "generated": "15/01/2026"
+ },
+ "tables": [
+  {
+   "schema": "public",
+   "name": "autor",
+   "kind": "table",
+   "description": "Quem escreveu os livros.",
+   "row_estimate": 84,
+   "columns": [
+    {
+     "name": "id",
+     "type": "integer",
+     "nullable": false,
+     "description": "Identificador."
+    },
+    {
+     "name": "nome",
+     "type": "varchar(120)",
+     "nullable": false,
+     "description": "Nome usado na capa."
+    }
+   ],
+   "primary_key": {
+    "name": "autor_pkey",
+    "columns": [
+     "id"
+    ]
+   },
+   "foreign_keys": [],
+   "unique_constraints": [],
+   "check_constraints": [],
+   "indexes": [],
+   "triggers": []
+  },
+  {
+   "schema": "public",
+   "name": "livro",
+   "kind": "table",
+   "description": "Obra catalogada, uma linha por edição.",
+   "row_estimate": 210,
+   "columns": [
+    {
+     "name": "id",
+     "type": "integer",
+     "nullable": false,
+     "description": "Identificador."
+    },
+    {
+     "name": "isbn",
+     "type": "char(13)",
+     "nullable": true,
+     "description": "ISBN da edição."
+    },
+    {
+     "name": "titulo",
+     "type": "varchar(200)",
+     "nullable": false,
+     "description": "Título."
+    },
+    {
+     "name": "ano",
+     "type": "smallint",
+     "nullable": true,
+     "description": "Ano da edição."
+    }
+   ],
+   "primary_key": {
+    "name": "livro_pkey",
+    "columns": [
+     "id"
+    ]
+   },
+   "foreign_keys": [],
+   "unique_constraints": [
+    {
+     "name": "uq_livro_isbn",
+     "columns": [
+      "isbn"
+     ]
+    }
+   ],
+   "check_constraints": [],
+   "indexes": [],
+   "triggers": []
+  },
+  {
+   "schema": "public",
+   "name": "livro_autor",
+   "kind": "table",
+   "description": "Liga cada livro aos seus autores.",
+   "row_estimate": 246,
+   "columns": [
+    {
+     "name": "livro_id",
+     "type": "integer",
+     "nullable": false,
+     "description": "Livro."
+    },
+    {
+     "name": "autor_id",
+     "type": "integer",
+     "nullable": false,
+     "description": "Autor."
+    }
+   ],
+   "primary_key": {
+    "name": "livro_autor_pkey",
+    "columns": [
+     "livro_id",
+     "autor_id"
+    ]
+   },
+   "foreign_keys": [
+    {
+     "name": "fk_livro_id",
+     "columns": [
+      "livro_id"
+     ],
+     "ref_schema": "public",
+     "ref_table": "livro",
+     "ref_columns": [
+      "id"
+     ],
+     "on_delete": "NO ACTION",
+     "on_update": "NO ACTION"
+    },
+    {
+     "name": "fk_autor_id",
+     "columns": [
+      "autor_id"
+     ],
+     "ref_schema": "public",
+     "ref_table": "autor",
+     "ref_columns": [
+      "id"
+     ],
+     "on_delete": "NO ACTION",
+     "on_update": "NO ACTION"
+    }
+   ],
+   "unique_constraints": [],
+   "check_constraints": [],
+   "indexes": [],
+   "triggers": []
+  },
+  {
+   "schema": "public",
+   "name": "exemplar",
+   "kind": "table",
+   "description": "Cada cópia física de um livro.",
+   "row_estimate": 530,
+   "columns": [
+    {
+     "name": "id",
+     "type": "integer",
+     "nullable": false,
+     "description": "Identificador."
+    },
+    {
+     "name": "livro_id",
+     "type": "integer",
+     "nullable": false,
+     "description": "Livro da cópia."
+    },
+    {
+     "name": "tombo",
+     "type": "varchar(20)",
+     "nullable": false,
+     "description": "Número da etiqueta na lombada."
+    },
+    {
+     "name": "situacao",
+     "type": "smallint",
+     "nullable": false,
+     "description": "Situação da cópia, de 1 a 3."
+    }
+   ],
+   "primary_key": {
+    "name": "exemplar_pkey",
+    "columns": [
+     "id"
+    ]
+   },
+   "foreign_keys": [
+    {
+     "name": "fk_livro_id",
+     "columns": [
+      "livro_id"
+     ],
+     "ref_schema": "public",
+     "ref_table": "livro",
+     "ref_columns": [
+      "id"
+     ],
+     "on_delete": "NO ACTION",
+     "on_update": "NO ACTION"
+    }
+   ],
+   "unique_constraints": [
+    {
+     "name": "uq_exemplar_tombo",
+     "columns": [
+      "tombo"
+     ]
+    }
+   ],
+   "check_constraints": [
+    {
+     "name": "ck_situacao",
+     "def": "CHECK (situacao IN (1,2,3))"
+    }
+   ],
+   "indexes": [],
+   "triggers": []
+  },
+  {
+   "schema": "public",
+   "name": "leitor",
+   "kind": "table",
+   "description": "Pessoa com cadastro para retirar livros.",
+   "row_estimate": 320,
+   "columns": [
+    {
+     "name": "id",
+     "type": "integer",
+     "nullable": false,
+     "description": "Identificador."
+    },
+    {
+     "name": "nome",
+     "type": "varchar(120)",
+     "nullable": false,
+     "description": "Nome."
+    },
+    {
+     "name": "email",
+     "type": "varchar(120)",
+     "nullable": true,
+     "description": "E-mail para avisos."
+    },
+    {
+     "name": "indicado_por",
+     "type": "integer",
+     "nullable": true,
+     "description": "Leitor que indicou o cadastro."
+    }
+   ],
+   "primary_key": {
+    "name": "leitor_pkey",
+    "columns": [
+     "id"
+    ]
+   },
+   "foreign_keys": [
+    {
+     "name": "fk_indicado_por",
+     "columns": [
+      "indicado_por"
+     ],
+     "ref_schema": "public",
+     "ref_table": "leitor",
+     "ref_columns": [
+      "id"
+     ],
+     "on_delete": "NO ACTION",
+     "on_update": "NO ACTION"
+    }
+   ],
+   "unique_constraints": [],
+   "check_constraints": [],
+   "indexes": [],
+   "triggers": []
+  },
+  {
+   "schema": "public",
+   "name": "emprestimo",
+   "kind": "table",
+   "description": "Retirada de um exemplar por um leitor.",
+   "row_estimate": 1874,
+   "columns": [
+    {
+     "name": "id",
+     "type": "integer",
+     "nullable": false,
+     "description": "Identificador."
+    },
+    {
+     "name": "exemplar_id",
+     "type": "integer",
+     "nullable": false,
+     "description": "Cópia retirada."
+    },
+    {
+     "name": "leitor_id",
+     "type": "integer",
+     "nullable": false,
+     "description": "Quem retirou."
+    },
+    {
+     "name": "retirada",
+     "type": "date",
+     "nullable": false,
+     "description": "Dia da retirada."
+    },
+    {
+     "name": "prazo",
+     "type": "date",
+     "nullable": false,
+     "description": "Último dia para devolver."
+    },
+    {
+     "name": "devolucao",
+     "type": "date",
+     "nullable": true,
+     "description": "Dia da devolução. Vazia enquanto o livro está com o leitor."
+    }
+   ],
+   "primary_key": {
+    "name": "emprestimo_pkey",
+    "columns": [
+     "id"
+    ]
+   },
+   "foreign_keys": [
+    {
+     "name": "fk_exemplar_id",
+     "columns": [
+      "exemplar_id"
+     ],
+     "ref_schema": "public",
+     "ref_table": "exemplar",
+     "ref_columns": [
+      "id"
+     ],
+     "on_delete": "NO ACTION",
+     "on_update": "NO ACTION"
+    },
+    {
+     "name": "fk_leitor_id",
+     "columns": [
+      "leitor_id"
+     ],
+     "ref_schema": "public",
+     "ref_table": "leitor",
+     "ref_columns": [
+      "id"
+     ],
+     "on_delete": "NO ACTION",
+     "on_update": "NO ACTION"
+    }
+   ],
+   "unique_constraints": [],
+   "check_constraints": [],
+   "indexes": [],
+   "triggers": []
+  },
+  {
+   "schema": "public",
+   "name": "multa",
+   "kind": "table",
+   "description": "Cobrança por atraso na devolução.",
+   "row_estimate": 97,
+   "columns": [
+    {
+     "name": "emprestimo_id",
+     "type": "integer",
+     "nullable": false,
+     "description": "Empréstimo em atraso."
+    },
+    {
+     "name": "valor",
+     "type": "numeric(8,2)",
+     "nullable": false,
+     "description": "Valor cobrado."
+    },
+    {
+     "name": "paga_em",
+     "type": "date",
+     "nullable": true,
+     "description": "Dia do pagamento."
+    }
+   ],
+   "primary_key": {
+    "name": "multa_pkey",
+    "columns": [
+     "emprestimo_id"
+    ]
+   },
+   "foreign_keys": [
+    {
+     "name": "fk_emprestimo_id",
+     "columns": [
+      "emprestimo_id"
+     ],
+     "ref_schema": "public",
+     "ref_table": "emprestimo",
+     "ref_columns": [
+      "id"
+     ],
+     "on_delete": "NO ACTION",
+     "on_update": "NO ACTION"
+    }
+   ],
+   "unique_constraints": [],
+   "check_constraints": [],
+   "indexes": [],
+   "triggers": []
+  },
+  {
+   "schema": "public",
+   "name": "reserva",
+   "kind": "table",
+   "description": "Fila de espera por um livro.",
+   "row_estimate": 41,
+   "columns": [
+    {
+     "name": "id",
+     "type": "integer",
+     "nullable": false,
+     "description": "Identificador."
+    },
+    {
+     "name": "livro_id",
+     "type": "integer",
+     "nullable": false,
+     "description": "Livro desejado."
+    },
+    {
+     "name": "leitor_id",
+     "type": "integer",
+     "nullable": false,
+     "description": "Quem espera."
+    },
+    {
+     "name": "criada_em",
+     "type": "timestamp",
+     "nullable": false,
+     "description": "Define a ordem da fila."
+    },
+    {
+     "name": "atendida_em",
+     "type": "timestamp",
+     "nullable": true,
+     "description": "Preenchida quando o leitor é avisado."
+    }
+   ],
+   "primary_key": {
+    "name": "reserva_pkey",
+    "columns": [
+     "id"
+    ]
+   },
+   "foreign_keys": [
+    {
+     "name": "fk_livro_id",
+     "columns": [
+      "livro_id"
+     ],
+     "ref_schema": "public",
+     "ref_table": "livro",
+     "ref_columns": [
+      "id"
+     ],
+     "on_delete": "NO ACTION",
+     "on_update": "NO ACTION"
+    }
+   ],
+   "unique_constraints": [],
+   "check_constraints": [],
+   "indexes": [],
+   "triggers": []
+  }
+ ]
+}

@@ -1,0 +1,232 @@
+{
+  "titulo": "Modelo de dados da biblioteca",
+  "resumo": "São **{tabelas} tabelas** e **{relacoes} relações**. O **livro** é a obra; o **exemplar** é a cópia que sai da estante. Todo empréstimo é de um exemplar, e toda reserva é de um livro.",
+  "esquema": "schema.json",
+  "saida": "biblioteca.html",
+  "areas": {
+    "acervo": {
+      "nome": "Acervo",
+      "descricao": "O que a biblioteca tem: obras, autores e cópias."
+    },
+    "circulacao": {
+      "nome": "Circulação",
+      "descricao": "O que sai, volta, atrasa e fica na fila."
+    },
+    "pessoas": {
+      "nome": "Pessoas",
+      "descricao": "Quem retira os livros."
+    }
+  },
+  "tabelas": {
+    "autor": {
+      "nome": "Autores",
+      "area": "acervo",
+      "coluna": 3,
+      "y": 238
+    },
+    "livro_autor": {
+      "nome": "Autores do livro",
+      "area": "acervo",
+      "coluna": 3,
+      "y": 80
+    },
+    "livro": {
+      "nome": "Livros",
+      "area": "acervo",
+      "coluna": 2,
+      "y": 80
+    },
+    "exemplar": {
+      "nome": "Exemplares",
+      "area": "acervo",
+      "dominio": false,
+      "colunas": [
+        "situacao"
+      ],
+      "valores": {
+        "1": "Disponível",
+        "2": "Emprestado",
+        "3": "Em reparo"
+      },
+      "coluna": 2,
+      "y": 234
+    },
+    "emprestimo": {
+      "nome": "Empréstimos",
+      "area": "circulacao",
+      "colunas": [
+        "devolucao"
+      ],
+      "coluna": 1,
+      "y": 210
+    },
+    "multa": {
+      "nome": "Multas",
+      "area": "circulacao",
+      "coluna": 1,
+      "y": 429
+    },
+    "reserva": {
+      "nome": "Reservas",
+      "area": "circulacao",
+      "coluna": 1,
+      "y": 56
+    },
+    "leitor": {
+      "nome": "Leitores",
+      "area": "pessoas",
+      "coluna": 0,
+      "y": 181
+    }
+  },
+  "relacoesLogicas": [
+    {
+      "tabela": "reserva",
+      "colunas": [
+        "leitor_id"
+      ],
+      "pai": "leitor",
+      "colunasPai": [
+        "id"
+      ]
+    }
+  ],
+  "relacoes": {
+    "livro>livro_autor": "Um livro pode ter vários autores.",
+    "autor>livro_autor": "Um autor pode ter vários livros.",
+    "livro>exemplar": "Um livro tem uma linha para cada cópia física.",
+    "leitor>leitor": "Um leitor pode ter sido indicado por outro.",
+    "exemplar>emprestimo": "Um exemplar tem vários empréstimos ao longo do tempo.",
+    "leitor>emprestimo": "Um leitor pode ter vários empréstimos.",
+    "emprestimo>multa": "Um empréstimo gera no máximo uma multa.",
+    "livro>reserva": "A reserva é do livro. Serve qualquer exemplar.",
+    "leitor>reserva": "Quem está na fila. O banco não confere se o leitor existe."
+  },
+  "roteiros": [
+    {
+      "nome": "Emprestar um livro",
+      "passos": [
+        {
+          "titulo": "O leitor escolhe uma obra",
+          "tabelas": [
+            "livro"
+          ],
+          "relacoes": [],
+          "texto": "A busca é em `livro`, que guarda o título e o ISBN."
+        },
+        {
+          "titulo": "A biblioteca acha uma cópia",
+          "tabelas": [
+            "exemplar"
+          ],
+          "relacoes": [
+            "livro>exemplar"
+          ],
+          "texto": "Serve qualquer exemplar com `situacao` 1 Disponível."
+        },
+        {
+          "titulo": "A retirada é registrada",
+          "tabelas": [
+            "emprestimo",
+            "leitor"
+          ],
+          "relacoes": [
+            "exemplar>emprestimo",
+            "leitor>emprestimo"
+          ],
+          "texto": "O empréstimo liga o exemplar ao leitor e define o `prazo`. A `devolucao` começa vazia."
+        }
+      ]
+    },
+    {
+      "nome": "Devolver com atraso",
+      "passos": [
+        {
+          "titulo": "O exemplar volta",
+          "tabelas": [
+            "emprestimo",
+            "exemplar"
+          ],
+          "relacoes": [
+            "exemplar>emprestimo"
+          ],
+          "texto": "`devolucao` recebe a data, e o exemplar volta à situação 1 Disponível."
+        },
+        {
+          "titulo": "O atraso vira multa",
+          "tabelas": [
+            "multa"
+          ],
+          "relacoes": [
+            "emprestimo>multa"
+          ],
+          "texto": "Se a devolução passou do `prazo`, é criada uma multa para o empréstimo."
+        },
+        {
+          "titulo": "A fila anda",
+          "tabelas": [
+            "reserva",
+            "leitor"
+          ],
+          "relacoes": [
+            "leitor>reserva"
+          ],
+          "texto": "A reserva mais antiga do livro sem `atendida_em` é a próxima."
+        }
+      ]
+    }
+  ],
+  "tituloIdeias": "Livro, exemplar e empréstimo explicam quase tudo",
+  "ideias": [
+    {
+      "titulo": "Livro não é exemplar",
+      "texto": "O livro é a obra; o exemplar é a cópia. Conte exemplares para saber quantos volumes existem.",
+      "contagens": [
+        "livro",
+        "exemplar"
+      ]
+    },
+    {
+      "titulo": "Emprestado é o que não voltou",
+      "texto": "Não há coluna de estado no empréstimo: ele está aberto enquanto `devolucao` for nula.",
+      "codigo": [
+        "SELECT *",
+        "FROM emprestimo",
+        "WHERE **devolucao IS NULL**"
+      ]
+    },
+    {
+      "titulo": "Reserva e empréstimo não se ligam",
+      "texto": "O caminho entre os dois passa pelo livro e pelo leitor.",
+      "tabela": {
+        "colunas": [
+          "Registro",
+          "Aponta para"
+        ],
+        "linhas": [
+          [
+            "Reserva",
+            "`livro`"
+          ],
+          [
+            "Empréstimo",
+            "`exemplar`"
+          ]
+        ]
+      }
+    }
+  ],
+  "cuidados": [
+    {
+      "titulo": "A reserva aceita leitor inexistente",
+      "texto": "`reserva.leitor_id` não tem FK. Use `LEFT JOIN` ao listar a fila para não perder linhas.",
+      "tabela": "reserva"
+    },
+    {
+      "titulo": "O ISBN pode faltar",
+      "texto": "A coluna é única, mas aceita nulo. Não a use para identificar um livro.",
+      "tabela": "livro"
+    }
+  ],
+  "rodape": "Exemplo com dados fictícios. Fonte: `schema.json`."
+}
